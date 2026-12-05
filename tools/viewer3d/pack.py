@@ -3,7 +3,7 @@
 Usage: uv run --with numpy python tools/viewer3d/pack.py CONFIG.json OUT.html
 
 CONFIG.json: {"title", "sub", "stl_dir", "size_of": [mesh names for the outside size],
-"size_note", "axes": [["x", text], ["y", text], ["z", text]], "ends": [-x view name, +x view name], "groups": [{"name", "items": [{"id", "label", "note", "mode"?, "move"?,
+"size_note", "q"? (grid in mm, default 0.004), "axes": [["x", text], ["y", text], ["z", text]], "ends": [-x view name, +x view name], "groups": [{"name", "items": [{"id", "label", "note", "mode"?, "move"?,
 "meshes": [[mesh name, colour], ...]}]}]}. A mesh name is an STL's file name in
 stl_dir without ".stl". move: 1 lifts with the Explode slider, -1 drops.
 
@@ -16,7 +16,7 @@ import numpy as np
 cfg_path, out_html = sys.argv[1:3]
 cfg = json.load(open(cfg_path))
 here = os.path.dirname(os.path.abspath(__file__))
-Q = 0.004
+Q = cfg.get('q', 0.004)   # grid, mm: int16 reaches +-131 mm at 0.004; a taller model sets "q" (0.005: +-163)
 meshes, lo_all, hi_all = {}, {}, {}
 names = [m for g in cfg['groups'] for it in g['items'] for m, _ in it['meshes']]
 for name in names:

@@ -22,9 +22,11 @@ use <tt_motor_red.scad>
 /* [Show] */
 cells = 3;            // case height in LEGO units: 3 or 5
 retain = "pegs";      // the 3-unit cap: "pegs" (friction) or "screws" (self-tapping M3)
-// "body", "cap", "motor", "plates" assembled; "print_body", "print_cap", "print_both";
+// "body", "cap", "motor" (or "gearbox", "motor_end"), "plates" (or "plate_top", "plate_bottom") assembled; "print_body", "print_cap", "print_both", "plate" (plate_sets cases and caps);
 // "clash_body", "clash_cap" (what hits the motor)
 part = "body";
+plate_sets = 2;       // part = "plate": how many cases (each with its cap)
+plate_per_row = 4;    // part = "plate": parts per row
 $fn = 48;
 
 /* [Motor, from tt_motor_red.scad] */
@@ -201,7 +203,7 @@ module cap() {
 module motor() union() { gearbox(); motor_end(); }
 
 // Stand-ins for the 11 x 19 plates, above and below the back row.
-module plates() for (side = [-1, 1]) difference() {
+module plates(sides = [-1, 1]) for (side = sides) difference() {
     x0 = side > 0 ? half_h + 0.05 : -half_h - 0.05 - plate_t;
     translate([x0, y_row - unit / 2, plate_cols[0] - unit / 2]) cube([plate_t, plate_rows * unit, 19 * unit]);
     for (j = plate_cols) for (i = [0 : plate_rows - 1])
@@ -215,11 +217,25 @@ if (part == "body") view() body();
 else if (part == "cap") view() cap();
 else if (part == "motor") view() motor();
 else if (part == "plates") view() plates();
+else if (part == "plate_top") view() plates([1]);
+else if (part == "plate_bottom") view() plates([-1]);
+else if (part == "gearbox") view() gearbox();
+else if (part == "motor_end") view() motor_end();
 else if (part == "print_body") translate([0, 0, y_back]) rotate([-90, 0, 0]) body();
 else if (part == "print_cap") translate([0, 0, cap_t - y_front]) rotate([90, 0, 0]) cap();
 else if (part == "print_both") {   // body and cap on one plate
     translate([0, 0, y_back]) rotate([-90, 0, 0]) body();
     translate([2 * half_h + 6, 0, cap_t - y_front]) rotate([90, 0, 0]) cap();
+}
+else if (part == "plate") {   // plate_sets cases and their caps, laid out for one print plate
+    pitch = 2 * half_h + 8;
+    for (i = [0 : 2 * plate_sets - 1]) {
+        col = i % plate_per_row;
+        row = floor(i / plate_per_row);
+        translate([col * pitch, row * (z_hi - z_lo + 10), 0])
+            if (i < plate_sets) translate([0, (z_hi + z_lo) / 2 * -1 + 0, 0]) translate([0, 0, y_back]) rotate([-90, 0, 0]) body();
+            else translate([0, (z_hi + z_lo) / 2, 0]) translate([0, 0, cap_t - y_front]) rotate([90, 0, 0]) cap();
+    }
 }
 else if (part == "clash_body") intersection() { body(); motor(); }
 else if (part == "clash_cap") intersection() { cap(); motor(); }

@@ -12,6 +12,7 @@
     uv run tools/bambu_printer.py NAME clear    clear the reported print error (does not clear HMS notices)
     uv run tools/bambu_printer.py NAME resume   resume a paused job
     uv run tools/bambu_printer.py NAME watch    follow a job to the end, resuming nozzle-clumping pauses
+    uv run tools/bambu_printer.py NAME look [OUT.jpg]   camera frame of the bed (raises a P1P's bed first)
 
 NAME is verlet, slerp, catmull or nurbs. The access code comes from the
 busboom-home-network .env (<NAME>_ACCESS_CODE) and is never printed. Printer
@@ -46,6 +47,13 @@ without touching the printer; FINISH ends it 0. A wipe while paused is not
 done: the start G-code's wipe re-homes Z and turns bed levelling off, and
 whether gcode_line runs during a pause (and resume returns the head) is
 untested. Camera frames and the log go to LOG_DIR.
+
+look: the P1P (nurbs) drops its bed to the bottom at the end of a job, below
+its camera's view, so a plain frame shows only the back wall (2026-11-22).
+When no job is running, look (and watch's finish frame) first raises the bed
+to Z = max(LOOK_Z, last job's height + LOOK_CLEAR): at 60 the camera sees the
+whole bed; the margin keeps a part left on the bed off the nozzle. The A1s'
+cameras see the bed wherever it is, so they are not moved.
 """
 import json
 import os
@@ -171,6 +179,23 @@ def status(name):
             "spool": {k: t.get(k) for k in ("tray_type", "tray_color")}}
 
 
+LOOK_Z, LOOK_CLEAR, LOOK_UNKNOWN_Z = 60, 20, 120   # mm; LOOK_UNKNOWN_Z when the last job's height is not known
+
+
+def raise_bed_for_camera(name, p=None):
+    """P1P, no job running: move the bed up into the camera's view, clear of what may be on it."""
+    if PRINTERS[name][2] != "P1P":
+        return None
+    p = p or report(name)
+    if p.get("gcode_state") in ("PREPARE", "RUNNING", "PAUSE", "SLICING"):
+        return None
+    layers = p.get("total_layer_num") or 0
+    z = max(LOOK_Z, round(layers * 0.2 + 0.2) + LOOK_CLEAR) if layers else LOOK_UNKNOWN_Z
+    command(name, {"print": {"sequence_id": "310", "command": "gcode_line", "param": f"G90\nG1 Z{z} F600\nM400\n"}})
+    time.sleep(25)   # the move from the bottom takes ~20 s; the camera service refreshes its frame
+    return z
+
+
 def camera(name, out):
     """Save a camera frame from the printers service; False if there is none."""
     base, host = PRINTERS_API
@@ -222,6 +247,9 @@ def watch(name, every=60):
                 say(f"job never started ({st} after {START_S // 60} min)")
                 return 1
         elif st == "FINISH":
+            z = raise_bed_for_camera(name, p)
+            if z:
+                say(f"bed raised to Z{z} for the camera")
             frame("finish")
             return 0
         elif st in ("FAILED", "IDLE"):
@@ -288,6 +316,12 @@ def main():
             sys.exit("wipe did not finish (last marker not seen): check the printer before starting a job")
     elif verb == "resume":
         print(command(name, {"print": {"sequence_id": "6", "command": "resume", "param": ""}}))
+    elif verb == "look":
+        out = rest[0] if rest else str(LOG_DIR / f"{name}_{time.strftime('%Y%m%d_%H%M%S')}_look.jpg")
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+        z = raise_bed_for_camera(name)
+        print(f"bed raised to Z{z}" if z else "bed not moved")
+        print(out if camera(name, out) else "camera: no frame")
     elif verb == "watch":
         sys.exit(watch(name))
     elif verb == "clear":

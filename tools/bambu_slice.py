@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Slice an STL for a garage Bambu printer with the Bambu Studio CLI.
 
-    python3 tools/bambu_slice.py part.stl out_dir [--printer a1|p1p] [--plate "Textured PEI Plate"] [--brim 5]
+    python3 tools/bambu_slice.py part.stl out_dir [--printer a1|p1p] [--plate "Textured PEI Plate"] [--brim 5] [--support]
 
 The CLI does not resolve a system profile's `inherits` chain or its `include`
 templates when it is handed the JSON files directly: on 2026-11-02 that sent
@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--printer", choices=PROFILES, default="a1")
     ap.add_argument("--plate", default="Textured PEI Plate")
     ap.add_argument("--brim", type=float, default=0, help="outer brim width, mm (0: none)")
+    ap.add_argument("--support", action="store_true", help="tree supports, from the build plate only")
     a = ap.parse_args()
     a.out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -51,6 +52,8 @@ def main():
     process["curr_bed_type"] = a.plate        # the CLI otherwise slices for the Cool Plate
     if a.brim:
         process.update(brim_type="outer_only", brim_width=str(a.brim))
+    if a.support:
+        process.update(enable_support="1", support_type="tree(auto)", support_on_build_plate_only="1")
     assert "G29" in machine["machine_start_gcode"], "start G-code lacks bed levelling"
     assert float(filament["filament_density"][0]) > 0, "filament density not resolved"
 

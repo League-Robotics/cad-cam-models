@@ -28,12 +28,12 @@ def labels(axes):
         ((-17.9, 18.4), "function dial", (-30, 30)),
         ((19.5, 20.2), "learn button", (30, 30)),
         ((0, 4), "screen side up;\ncamera looks out of the back,\nthrough the floor's notch", (0, 36)),
-        ((-32, 4), "column: 5 pin holes,\nfront to back", (-56, 10)),
-        ((32, 4), "column: 5 pin holes\n(covers the SD slot)", (56, 10)),
+        ((-32, 4), "column, holes alternate:\n3 front to back,\n2 x 2 in from the side", (-56, 10)),
+        ((32, 4), "column, holes alternate\n(covers the SD slot)", (56, 10)),
         ((-20.2, -15.5), "micro USB\ncable out here", (-46, -24)),
         ((18.6, -15.5), "UART (4-pin)\ncable out here", (46, -24)),
         ((7.4, -18.65), "2 x M3 through the tab", (40, -34)),
-        ((0, -28), "bar under the tab: middle hole\nfront to back, 4 holes up from underneath", (0, -50)),
+        ((0, -28), "foot under the tab:\nall 6 holes up from underneath", (0, -50)),
     ]:
         label(ax, xy, text, at, color=RED)
 

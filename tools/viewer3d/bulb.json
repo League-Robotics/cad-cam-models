@@ -1,0 +1,20 @@
+{
+  "title": "Display lamp (model for the holder)",
+  "sub": "Old projector lamp: T12 tube on a medium prefocus base with a flange. Base Ø24.9, glass Ø38.1 and length 134.6 are measured; the flange, collar, tab and neck are read off two photos and still to be checked.",
+  "stl_dir": "@STL@",
+  "size_of": ["base", "flange", "glass"],
+  "size_note": "lamp outside (across the flange × along its fins × tall)",
+  "axes": [["x", "across the flange; 0 the lamp's axis"], ["y", "along the fins: narrow fin and tab at +y, wide fin at −y"], ["z", "up the lamp; 0 the flange's underside, glass up"]],
+  "ends": ["left", "right"],
+  "groups": [
+    {"name": "Metal", "items": [
+      {"id": "base", "label": "Base, collar and contact", "note": "Brass shell Ø24.9 (measured) below the flange, collar above it, solder contact on the bottom", "move": -1, "meshes": [["base", "#b08d3c"]]},
+      {"id": "flange", "label": "Flange and tab", "note": "Narrow fin with the bent-up tab, wide fin with three holes; shape guessed from the photo", "move": -1, "meshes": [["flange", "#e0b64a"]]}
+    ]},
+    {"name": "Glass", "items": [
+      {"id": "glass", "label": "Glass tube", "note": "Ø38.1 (measured), dome on top", "mode": "ghost", "meshes": [["glass", "#9fd3e6"]]},
+      {"id": "coating", "label": "Black coating", "note": "Over the dome and about 41 down (guessed)", "move": 1, "meshes": [["coating", "#1c1c1e"]]},
+      {"id": "inside", "label": "Works inside", "note": "Stem, lead wires and coils: for looks only", "meshes": [["inside", "#8a8f96"]]}
+    ]}
+  ]
+}

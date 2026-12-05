@@ -1,0 +1,25 @@
+{
+  "title": "Display bulb holder (third draft)",
+  "sub": "Three prints and three M3 × 35 screws. The lamp stands in the inner base, the flange cap slips down over the glass onto the flange, the stack goes up into the body from underneath and the screws clamp it all. The cage touches nothing.",
+  "stl_dir": "@STL@",
+  "q": 0.005,
+  "size_of": ["body"],
+  "size_note": "holder outside (disc × disc × tall)",
+  "axes": [["x", "across; 0 the lamp's axis"], ["y", "the flange's narrow end and tab at +y, its wide end at −y"], ["z", "up; 0 the table"]],
+  "ends": ["left", "right"],
+  "groups": [
+    {"name": "Prints", "items": [
+      {"id": "body", "label": "Body: disc, boss and cage", "note": "One print. Ø110 disc, a hole up through the boss that narrows on a 45° cone, six bars and a crown", "move": 1, "meshes": [["body", "#e8c547"]]},
+      {"id": "cap", "label": "Flange cap", "note": "Flat ring: Ø40 hole to pass over the glass, a slot for the tab; bolts down on the flange's rim", "meshes": [["cap", "#4a7fd0"]]},
+      {"id": "inner", "label": "Inner base", "note": "Loose bore for the lamp's base, round recess for the flange", "move": -1, "meshes": [["inner", "#f29a00"]]}
+    ]},
+    {"name": "Lamp", "items": [
+      {"id": "lamp_metal", "label": "Base, flange and tab", "note": "From the lamp model (scad/bulb.scad)", "meshes": [["lamp_base", "#b08d3c"], ["lamp_flange", "#e0b64a"]]},
+      {"id": "lamp_glass", "label": "Glass", "note": "Ø38.1", "mode": "ghost", "meshes": [["lamp_glass", "#9fd3e6"]]},
+      {"id": "lamp_rest", "label": "Coating and works", "note": "For looks", "meshes": [["lamp_coating", "#1c1c1e"], ["lamp_inside", "#8a8f96"]]}
+    ]},
+    {"name": "Hardware", "items": [
+      {"id": "screws", "label": "M3 × 35 screws", "note": "Three, from underneath into heat-set inserts in the boss", "move": -1, "meshes": [["screws", "#6f767d"]]}
+    ]}
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "title": "HuskyLens LEGO tray (first draft)",
-  "sub": "One print. The board drops in screen up, camera through the back, and two M3 screws through its tab hold it. Pin holes in the two columns and the bar under the tab.",
+  "sub": "One print. The board drops in screen up, camera through the back, and two M3 screws through its tab hold it. Pin holes in the two columns (alternating) and six from underneath in the foot under the tab.",
   "stl_dir": "@STL@",
   "size_of": ["case"],
   "size_note": "tray outside (across × tall × deep)",
@@ -8,7 +8,7 @@
   "ends": ["USB side", "SD side"],
   "groups": [
     {"name": "Print", "items": [
-      {"id": "case", "label": "Tray", "note": "Columns 5 × 1 holes each, bar 3 × 2 under the tab, floor with the camera notch", "move": -1, "meshes": [["case", "#e8c547"]]}
+      {"id": "case", "label": "Tray", "note": "Columns 5 cells, holes alternating front-to-back / side; foot 3 × 2 under the tab, six holes from underneath, floor with the camera notch", "move": -1, "meshes": [["case", "#e8c547"]]}
     ]},
     {"name": "HuskyLens (GrabCAD model)", "items": [
       {"id": "board", "label": "Board, screen, camera", "note": "52 × 44.5 with the tab; screen up, camera down", "move": 1, "meshes": [["board", "#27456e"]]},

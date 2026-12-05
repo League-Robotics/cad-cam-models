@@ -5,12 +5,13 @@
 // the camera looks out of the back, and the screen and the camera sides stay
 // clear, so the pin holes go on a part that reaches out past the board.
 //
-// One print. The board drops in screen up between two columns (5 x 1 pin
-// holes each, front to back) and lies camera down on two ledges and the neck
+// One print. The board drops in screen up between two columns (5 cells each,
+// their holes alternating: front to back in cells 1, 3, 5, two blind ones in
+// from the side in cells 2, 4) and lies camera down on two ledges and the neck
 // behind its tab, where two M3 screws hold it. Below the tab, between the two
-// cables, a 3 x 2 bar carries the bottom holes: four from underneath, to stand
-// it on a plate, and one front to back (the bar's cells alternate, its holes
-// would cross). The floor is a thin plate behind the board with a notch for
+// cables, a 3 x 2 foot carries the bottom holes: all six from underneath, to
+// stand the camera upright on a plate (the user, 2026-11-14: "all six of them
+// ... straight down"; side mounts use the columns). The floor is a thin plate behind the board with a notch for
 // the camera and stops below the two buttons; the columns stand beside them.
 //
 // Coordinates: as you look at the screen with the tab down, x to the right,
@@ -59,7 +60,7 @@ back_gap = 0.38;          // floor to the UART socket
 depth_cells = 2;          // front to back
 col_x = 32;               // the columns' hole line, +-x: cells 28 ... 36
 col_rows = [-12, -4, 4, 12, 20];   // their holes' y: 5 cells, -16 ... 24 (the user, 2026-11-14: "5 units high"; 4 at first, stopping below the buttons); the top cell stands beside the buttons, 1.6 over the board's top edge
-bar_cols = [-8, 0, 8];    // the bottom bar's cells, between the cables
+bar_cols = [-8, 0, 8];    // the foot's cells, between the cables
 bar_y = -28;              // its row: cells -32 ... -24, under the tab
 ledge_w = 1.0;            // ledges under the board's side edges
 insert_d = 4.0;           // M3 heat-set insert (guidelines), or an M3 bolt and nut: right through
@@ -80,7 +81,7 @@ col_y1 = col_rows[len(col_rows) - 1] + unit / 2 - lo;
 bar_half = (len(bar_cols) * unit) / 2 - lo;   // 11.8
 bar_y0 = bar_y - unit / 2 + lo;            // -31.8
 bar_y1 = bar_y + unit / 2 - lo;            // -24.2
-row_z = [unit / 2 - lo, 3 * unit / 2 - lo];   // 3.8, 11.8: the bar's two rows, front to back
+row_z = [unit / 2 - lo, 3 * unit / 2 - lo];   // 3.8, 11.8: the two rows front to back, of the foot and of the columns' side holes
 
 echo(outside = [2 * col_out, col_y1 - bar_y0, depth], pcb_back = pcb_back, screen_z = screen_z,
      screen_below_front = depth - screen_z, camera_below_back = pcb_back - cam_h);
@@ -110,6 +111,9 @@ module hole_z(x, y) translate([x, y, 0]) pd_pin_hole(depth);
 module hole_up(x, z, through) translate([x, bar_y0, z]) rotate([-90, 0, 0])
     if (through) pd_pin_hole(bar_y1 - bar_y0, taper = false); else pd_blind_pin_hole(unit, taper = false);
 
+// into a column from its outer side, blind: half a pin deep, 1.5 short of the pocket
+module hole_side(s, y, z) translate([s * col_out, y, z]) rotate([0, -s * 90, 0]) pd_blind_pin_hole(unit, taper = false);
+
 module body() {
     for (s = [-1, 1]) translate([s > 0 ? wall_x : -col_out, col_y0, 0])
         cube([col_out - wall_x, col_y1 - col_y0, depth]);                                     // columns
@@ -124,9 +128,12 @@ module body() {
 
 module case() difference() {
     body();
-    for (s = [-1, 1], y = col_rows) hole_z(s * col_x, y);
-    for (x = bar_cols) if (x == 0) hole_z(x, bar_y);                       // the middle cell: front to back
-        else { hole_up(x, row_z[0], false); hole_up(x, row_z[1], true); }  // the outer cells: from underneath
+    // columns: the cells alternate (the user, 2026-11-14), front to back / in from the side
+    for (s = [-1, 1], i = [0 : len(col_rows) - 1])
+        if (i % 2 == 0) hole_z(s * col_x, col_rows[i]);
+        else for (z = row_z) hole_side(s, col_rows[i], z);
+    // foot: all six from underneath; the back row is blind, it runs into the neck
+    for (x = bar_cols) { hole_up(x, row_z[0], false); hole_up(x, row_z[1], true); }
     for (s = [-1, 1]) translate([s * screw_x, screw_y, -1]) cylinder(d = insert_d, h = pcb_back + 2);
     // camera notch, open to the top, widening 45 deg to the back face for the view
     hull() {

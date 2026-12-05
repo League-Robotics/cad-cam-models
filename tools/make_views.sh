@@ -20,7 +20,9 @@
 #   view/l_bracket.html          the 5 x 5 LEGO L bracket, 2L pins in a few holes
 #   view/cutebot_cage.html       LEGO cage round the Cutebot Pro (v3): a closed ring of bulkheads, skirts and front wall, decks over the wheels and the front; robot stand-in from the scan
 #   view/huskylens_case.html     LEGO tray for the HuskyLens (the Robot Garage viewer, tools/viewer3d: On / Ghost / Off, Explode, Section)
-#   view/tt_case_3.html, tt_case_5.html  LEGO cases for the Red TT motor, 3 and 5 units high, on the 11 x 19 plates
+#   view/tt_case_3.html, tt_case_5.html  LEGO cases for the Red TT motor, 3 and 5 units high, on the 11 x 19 plates (tools/viewer3d)
+#   view/bulb_holder.html        the display bulb holder: body (disc + cage), inner base, flange cap, the lamp in it (tools/viewer3d)
+#   view/bulb.html               the display lamp the bulb holder is built round (tools/viewer3d)
 # Usage: bash tools/make_views.sh [view ...]   (default: all; add --open to open them)
 #
 # How it works: each assembly .scad has a `show` parameter ("all" or one
@@ -34,7 +36,7 @@ S="openscad --backend=manifold --export-format=binstl"
 one() { $S -o "$T/$1.stl" "${@:2}" 2>&1 | grep -iE '^error|warning:' || true; }
 open_=0; views=()
 for a in "$@"; do [ "$a" = --open ] && open_=1 || views+=("$a"); done
-[ ${#views[@]} -eq 0 ] && views=(servo9g nezha plate front plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens)
+[ ${#views[@]} -eq 0 ] && views=(servo9g nezha plate front plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens bulb bulbholder)
 
 for v in "${views[@]}"; do case $v in
 servo9g)
@@ -188,6 +190,18 @@ piframe)
 plugtail)
   uv run tools/plug_tail_view.py
   [ $open_ = 1 ] && open -a "Google Chrome" view/plug_tail.html ;;
+bulb)
+  mkdir -p "$T/bulb"
+  for c in base flange glass coating inside; do $S -o "$T/bulb/$c.stl" -D "show=\"$c\"" scad/bulb.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/bulb|" tools/viewer3d/bulb.json > "$T/bulb/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/bulb/config.json" view/bulb.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/bulb.html ;;
+bulbholder)
+  mkdir -p "$T/bh"
+  for c in body inner cap screws lamp_base lamp_flange lamp_glass lamp_coating lamp_inside; do $S -o "$T/bh/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/bulb_holder.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/bh|" tools/viewer3d/bulb_holder.json > "$T/bh/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/bh/config.json" view/bulb_holder.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/bulb_holder.html ;;
 huskylens)
   mkdir -p "$T/hl"
   for c in case board parts screws; do $S -o "$T/hl/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/huskylens_case.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
@@ -213,10 +227,12 @@ cutebotcage)
   [ $open_ = 1 ] && open -a "Google Chrome" view/cutebot_cage.html ;;
 ttcase)
   for n in 3 5; do
-    for c in body cap motor plates; do one ttc${n}_$c -D "cells=$n" -D "part=\"$c\"" scad/tt_motor_case.scad & done; wait
-    python3 tools/mockup_html.py view/tt_case_$n.html "TT motor case, $n units high" \
-      "Case=$T/ttc${n}_body.stl:#3f73c4" "Cap=$T/ttc${n}_cap.stl:#e67e22" \
-      "Red TT motor=$T/ttc${n}_motor.stl:#d94040" "11 x 19 plates=$T/ttc${n}_plates.stl:#bbbbbb:0.35"
+    mkdir -p "$T/ttc$n"
+    for c in body cap gearbox motor_end plate_top plate_bottom; do
+      $S -o "$T/ttc$n/$c.stl" -D "cells=$n" -D "part=\"$c\"" scad/tt_motor_case.scad 2>&1 | grep -iE '^error|warning:' || true &
+    done; wait
+    sed "s|@STL@|$T/ttc$n|" tools/viewer3d/tt_case_$n.json > "$T/ttc$n/config.json"
+    uv run -q --with numpy python tools/viewer3d/pack.py "$T/ttc$n/config.json" view/tt_case_$n.html
   done
   [ $open_ = 1 ] && open -a "Google Chrome" view/tt_case_3.html ;;
 *) echo "unknown view $v (servo9g, nezha, plate, front, plates, robot_level, robot_low, robot_front, cutebot, tiltpan, brickframe, tilttable, batteryframe, piframe, plugtail, lbracket, cutebotcage)"; exit 1 ;;

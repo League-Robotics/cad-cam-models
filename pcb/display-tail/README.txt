@@ -30,7 +30,7 @@ Eric chose the BUTT one on 2026-11-14 ("B, butted edge-on"):
                     under the display's back, soldered through 1.0 mm holes
                     in ring pads; it needed 3.3 mm of free board behind the
                     pad edge, which the STEP model does not promise.
-The case (robot-projects/watch-display, case/) extends past the pad edge
+The case (robot-projects/watch-display, design/) extends past the pad edge
 and encloses the whole tail and jack (66.8 mm end to end). Since the
 evening of 2026-11-14 it is a one-piece body (LEGO plate on the back,
 open at the front) with a snap-on front bezel: the extension is a
@@ -192,6 +192,12 @@ FILES
  scripts/options_pic.py                              the two-option picture (gears/view/display_tail_options.png)
  scripts/display_back_profile.py                     the STEP/STL slicing that gave the back-side numbers
  scripts/make_viewer_stls.py                         the viewer pieces below (runs on the Mac with uv)
+ gears/view/display_tail.html                        the interactive 3D viewer (per-part, explode, section):
+                                                     http://127.0.0.1:8768/display_tail.html after
+                                                     tools/serve_views.sh; config tools/viewer3d/display_tail.json,
+                                                     rebuild: uv run --with numpy python tools/viewer3d/pack.py
+                                                     tools/viewer3d/display_tail.json view/display_tail.html
+ exports/viewer/display_board.stl                    Waveshare's STEP mesh in the case frame, decimated, for the viewer
  exports/viewer/                                     one binary STL per material in the CASE frame (pad edge
                                                      y=0 away from the display, x=0 display centre +buttons,
                                                      z=0 copper face +lid): tail_fr4, tail_copper, tail_pads,

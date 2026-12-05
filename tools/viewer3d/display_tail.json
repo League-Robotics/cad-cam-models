@@ -1,0 +1,24 @@
+{
+  "title": "Display tail, rev A (designed, not cut)",
+  "sub": "A 23.4 × 22.3 × 1.4 mm milled board that butts against the pad edge of the Waveshare ESP32-S3-Touch-LCD-1.69, 1.2 mm off it, copper face level with the display's back. Four flat 0.64 mm pins bridge to pads 18, 17, 3V3, G; the Amphenol 73306-111LF 4P4C jack sits at the far end, mouth facing away. Frame: the case's (pad edge y = 0).",
+  "stl_dir": "pcb/display-tail/exports/viewer",
+  "size_of": ["tail_fr4", "jack_body"],
+  "size_note": "tail and jack together (across × out from the display × tall)",
+  "axes": [["x", "across the display; 0 its centre line, the buttons side at +x"], ["y", "out from the display; 0 its pad edge, the jack mouth at +22.5"], ["z", "0 the tail's copper face (= the display's back face); the jack and the lid at +z"]],
+  "ends": ["USB side", "Buttons side"],
+  "groups": [
+    {"name": "Tail (milled board)", "items": [
+      {"id": "fr4", "label": "FR4", "note": "23.4 × 22.3 × 1.4, copper on the +z face only, no mask", "move": 0, "meshes": [["tail_fr4", "#2e7d32"]]},
+      {"id": "copper", "label": "Tracks", "note": "0.4 wide: GND and 3V3 up and round the right of the jack, 18 and 17 down and round the left through the band", "move": 0, "meshes": [["tail_copper", "#c8743a"]]},
+      {"id": "pads", "label": "Pads", "note": "Jack lands 0.76 × 3.4 and hold-downs 2.35 × 5.5 (Amphenol drawing); four 1.7 × 3.0 pads at the display edge", "move": 0, "meshes": [["tail_pads", "#e0a040"]]},
+      {"id": "pins", "label": "Pins and solder", "note": "Four 0.64 mm square pins, 7 mm, from each pad's far end 3.8 past the tail edge and 2.6 onto the display pad", "move": 0, "meshes": [["tail_pins", "#9e9e9e"]]}
+    ]},
+    {"name": "Jack: Amphenol 73306-111LF", "items": [
+      {"id": "jack", "label": "Housing", "note": "11.18 wide (11.68 at the rear) × 12.7 deep × 14.0 tall, 0.35 up on standoffs; mouth face 1.0 inside the tail's far edge; opening 7.9 wide from z 3.3, keyway to 13.2", "move": 1, "meshes": [["jack_body", "#303030"]]},
+      {"id": "metal", "label": "Contacts and tabs", "note": "Four 0.4 wide contacts with tails to 16.0 behind the mouth face; two hold-down tabs. Schematic: shape inside the housing is a guess", "move": 1, "meshes": [["jack_metal", "#c0c0c8"]]}
+    ]},
+    {"name": "Display (Waveshare STEP)", "items": [
+      {"id": "display", "label": "ESP32-S3-Touch-LCD-1.69", "note": "Waveshare's model, placed as the case project places it (pad edge at y = 0, back face at z = 0). Its 11 back pads are not in the model", "move": -1, "meshes": [["display_board", "#27456e"]]}
+    ]}
+  ]
+}

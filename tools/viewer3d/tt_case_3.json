@@ -1,0 +1,115 @@
+{
+  "title": "TT motor case, 3 units high",
+  "sub": "The Red TT motor in its LEGO case on the 11 × 19 plates: motor along the plate, shaft out of the robot, connector inwards. The back row of pin holes stands between the plates and the motor hangs past their edge. 0.75 mm side walls, notched round the 25 mm bulge, which stands 0.55 proud above and below, past the plate's edge.",
+  "stl_dir": "@STL@",
+  "size_of": [
+    "body",
+    "cap"
+  ],
+  "size_note": "case with its cap (along × across × tall)",
+  "axes": [
+    [
+      "x",
+      "along the motor; 0 the shaft, the tab end at −x, the connector end at +x"
+    ],
+    [
+      "y",
+      "across; the shaft side (out of the robot) at −y, the connector and back row (into the robot) at +y; the plates' edge at y = 9.6"
+    ],
+    [
+      "z",
+      "up; 0 the shaft's centre, the case centred on it"
+    ]
+  ],
+  "ends": [
+    "Tab end",
+    "Connector end"
+  ],
+  "groups": [
+    {
+      "name": "Case (prints)",
+      "items": [
+        {
+          "id": "body",
+          "label": "Case",
+          "note": "11 units long. Back row of pin holes, top and bottom edge holes alternating; opening for the connector at the motor end. 0.75 mm side walls, notched round the 25 mm bulge, which stands 0.55 proud above and below, past the plate's edge",
+          "meshes": [
+            [
+              "body",
+              "#3f73c4"
+            ]
+          ]
+        },
+        {
+          "id": "cap",
+          "label": "Cap",
+          "note": "Closes the shaft side; holes for the shaft and the nubs. Four friction pegs on the cap press into the solid blocks past each end of the motor (2.65 pegs into 3.05 sockets since the first print)",
+          "meshes": [
+            [
+              "cap",
+              "#e67e22"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Red TT motor",
+      "items": [
+        {
+          "id": "gearbox",
+          "label": "Gearbox",
+          "note": "The checked gearbox, 22 × 19, shaft both sides",
+          "meshes": [
+            [
+              "gearbox",
+              "#b03030"
+            ]
+          ]
+        },
+        {
+          "id": "motor_end",
+          "label": "Motor and encoder cover",
+          "note": "Neck with a nub each side, the 25 × 20 bulge, the 19 cover and the connector block",
+          "meshes": [
+            [
+              "motor_end",
+              "#e35d5d"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Robot",
+      "items": [
+        {
+          "id": "plate_top",
+          "label": "Top plate",
+          "note": "11 × 19 plate stand-in, pin holes on the 8 mm grid",
+          "mode": "ghost",
+          "move": 1,
+          "meshes": [
+            [
+              "plate_top",
+              "#a9b0b8"
+            ]
+          ]
+        },
+        {
+          "id": "plate_bottom",
+          "label": "Bottom plate",
+          "note": "The plates 3 units apart",
+          "mode": "ghost",
+          "move": -1,
+          "meshes": [
+            [
+              "plate_bottom",
+              "#a9b0b8"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
