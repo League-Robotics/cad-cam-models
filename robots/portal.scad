@@ -46,26 +46,33 @@ sup_half = 40;                      // its legs' centres, x = +-40: the deck's c
 sup_legs = 8;                       // cells up each leg, the bar in the top one: over the brick (43.7) with room
 sup_foot = 3;                       // the foot's holes, the leg's bottom cell the first
 
-// The support is built from 8 mm cells (each 7.8 square), n of them from p0
-// along dir; cell_hole() is the pin hole through one cell along an axis. The
-// holes turn 90 degrees from cell to cell along the legs and the bar, as on
-// the print; the feet's holes are vertical, into the deck.
+// The support is one print shaped like a Technic beam frame: every run is a
+// beam 7.8 thick with round ends (a hull of two end discs), so the U's
+// outer corners are rounded as on an L lift arm and the feet end round. The
+// frame (legs and bar) is rounded in its own x-z plane; the feet are rounded
+// in plan and flat underneath, standing on the deck. cell_hole() is the pin
+// hole through one cell along an axis; the holes turn 90 degrees from cell to
+// cell along the legs and the bar, as on the print; the feet's holes are
+// vertical, into the deck.
+bt = 7.8;                           // beam thickness and width
 module cell_hole(axis) {
     if (axis == "x") rotate([0, 90, 0]) translate([0, 0, -4]) technic_pin_hole_fast(1);
     else if (axis == "y") rotate([-90, 0, 0]) translate([0, 0, -4]) technic_pin_hole_fast(1);
     else translate([0, 0, -4]) technic_pin_hole_fast(1);
 }
-module cells(p0, dir, n) for (i = [0 : n - 1]) translate(p0 + i * u * dir) cube(u - 0.2, center = true);
+module disc_y(p) translate(p) rotate([90, 0, 0]) cylinder(d = bt, h = bt, center = true, $fn = 48);   // round in x-z
+module disc_z(p) translate(p) cylinder(d = bt, h = bt, center = true, $fn = 48);                       // round in plan
 
 // The support in its own coordinates: on the deck's top face (z = 0), its
 // legs at x = +-sup_half on y = 0, the feet along +y, the bar across the top.
 module support() difference() {
+    top = (sup_legs - 0.5) * u;
     union() {
+        hull() for (sx = [-1, 1]) disc_y([sx * sup_half, 0, top]);                          // bar
         for (sx = [-1, 1]) {
-            cells([sx * sup_half, 0, u / 2], [0, 0, 1], sup_legs);          // leg
-            cells([sx * sup_half, u, u / 2], [0, 1, 0], sup_foot - 1);      // foot, after the leg's bottom cell
+            hull() { disc_y([sx * sup_half, 0, top]); translate([sx * sup_half, 0, u / 2]) cube(bt, center = true); }  // leg, square at the deck
+            hull() for (j = [0, sup_foot - 1]) disc_z([sx * sup_half, j * u, u / 2]);       // foot
         }
-        cells([-sup_half, 0, (sup_legs - 0.5) * u], [1, 0, 0], 2 * sup_half / u + 1);   // bar
     }
     for (sx = [-1, 1]) {
         for (i = [1 : sup_legs - 2]) translate([sx * sup_half, 0, (i + 0.5) * u]) cell_hole(i % 2 == 1 ? "x" : "y");

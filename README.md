@@ -30,8 +30,9 @@ rebuilt with `uv run robots/build.py`.
 
 ## Cutebots: `cutebots/`
 
-Models of the Elecfreaks Cutebot Pro and the round Cutebot (first draft,
-2026-12-11), from the Carvera scan of both robots. See
+Models of the Elecfreaks Cutebot Pro (part by part, second draft, from
+Elecfreaks' render, two Carvera scans and photos) and the round Cutebot
+(first draft, envelopes from the scan), 2026-12-11. See
 [cutebots/README.md](cutebots/README.md); `cutebots/view/` has the 3D viewers,
 rebuilt with `uv run cutebots/build.py`.
 

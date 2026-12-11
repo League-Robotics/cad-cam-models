@@ -1,5 +1,8 @@
-// Elecfreaks Cutebot and Cutebot Pro (micro:bit robots): models for laying out
-// robots and designing parts that fit them. FIRST DRAFT (2026-12-11).
+// Elecfreaks Cutebot (the round micro:bit robot): a model for laying out robots and
+// designing parts that fit it. FIRST DRAFT (2026-12-11): envelopes from the scan.
+//
+// The Cutebot Pro is modelled part by part in cutebot_pro.scad. robot = "pro" here is the
+// Pro's first-draft envelope from the same scan, kept only to compare with.
 //
 // Source: the Carvera line-laser scan of both robots, 2026-11-05 (the "Cutebot duo"
 // project in robot-projects/carvera), turned into outlines by cutebots/scan_extract.py.
@@ -13,13 +16,13 @@
 // Robot frame (datum): +x the robot's right, +y forward (the micro:bit / sonar end),
 // +z up, mm. Origin on the ground, on the centreline, under the wheel axle.
 //
-//   openscad -D 'robot="pro"' -D 'part="all"' cutebots/cutebots.scad
+//   openscad -D 'part="all"' cutebots/cutebot.scad
 //   part: all | pcb | inserts | body (with the micro:bit posts) | deck | screws | battery | microbit | tyres | hubs
 
 include <scan/cutebot_pro_outlines.scad>
 include <scan/cutebot_outlines.scad>
 
-robot = "pro";      // "pro" or "cutebot"
+robot = "cutebot";  // "cutebot", or "pro" for the Pro's first-draft envelope
 part = "all";
 $fn = 48;
 
