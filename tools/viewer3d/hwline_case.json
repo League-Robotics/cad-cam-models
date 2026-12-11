@@ -1,0 +1,22 @@
+{
+  "title": "HWLine: LEGO tray for the line follower (first draft)",
+  "sub": "One print, one LEGO unit high. The tab's rear corners go under two lips, then the front edge snaps down past two clips. Seven pin holes behind the tab, alternating, the centre one horizontal.",
+  "stl_dir": "@STL@",
+  "size_of": ["case"],
+  "size_note": "tray outside (across × front to back × high)",
+  "axes": [["x", "across; the button at +x, the sockets at −x"], ["y", "forward; 0 the board's front edge, the LEGO bar at −y"], ["z", "up; 0 the tray's underside (the bed), LEDs face +z"]],
+  "ends": ["Socket side", "Button side"],
+  "groups": [
+    {"name": "Print", "items": [
+      {"id": "case", "label": "Tray", "note": "7 × 1 LEGO bar, two fixed lips, two clips between the LEDs, a window per sensor", "move": -1, "meshes": [["case", "#e8c547"]]}
+    ]},
+    {"name": "HiWonder line follower", "items": [
+      {"id": "pcb", "label": "Board", "note": "107 × 31 × 1.56, tab 51 × 11.3", "move": 1, "meshes": [["pcb", "#27456e"]]},
+      {"id": "sensors", "label": "Sensors", "note": "Eight, 4.9 × 6.1 × 6.5; 1.7 below the tray", "move": 1, "meshes": [["sensors", "#3a3d42"]]},
+      {"id": "sockets", "label": "Sockets", "note": "Open backward, beside the tab", "move": 1, "meshes": [["sockets", "#f2f2ee"]]},
+      {"id": "leds", "label": "LEDs", "note": "S1 to S8 on the front edge, STA and PWR by the button (places from the photos)", "move": 1, "meshes": [["leds", "#e74c3c"]]},
+      {"id": "button", "label": "KEY button", "note": "2.23 high (place from the photos)", "move": 1, "meshes": [["button", "#d8cfae"]]},
+      {"id": "top", "label": "Socket pins, processor", "note": "Pins 1.87 up, chips 0.9", "move": 1, "meshes": [["top", "#b9bec4"]]}
+    ]}
+  ]
+}

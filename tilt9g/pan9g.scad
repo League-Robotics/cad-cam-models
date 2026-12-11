@@ -33,7 +33,7 @@
 // through the shelf into the spline (the 9 g kit's short horn screw), then
 // pin the plate to the table with 2L pins.
 
-include <../scad/servo_gripper.scad>
+include <../gripper/lib/servo_frame.scad>
 include <../scad/lego.scad>
 
 servo = "9g";

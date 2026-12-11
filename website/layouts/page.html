@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{ $slug := .File.ContentBaseName }}{{ $d := index hugo.Data.parts $slug }}{{ $base := .RelPermalink }}
+{{ $group := index (where site.Params.groups "id" .Params.group) 0 }}
+<p class="crumb"><a href="/#{{ $group.id }}">{{ $group.name }}</a></p>
+<div class="hero">
+  <div class="turntable" id="turntable" data-model="{{ $base }}model.js">
+    <img src="{{ $base }}iso.webp" width="880" height="660" alt="{{ .Title }}, seen from above and to one side">
+    <canvas aria-hidden="true"></canvas>
+    <button type="button" class="btn spin" id="spin" hidden>Pause</button>
+    <a class="btn open" id="open-viewer" href="{{ $base }}viewer.html">Open 3D viewer</a>
+  </div>
+  <div class="about">
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Params.summary }}</p>
+    <dl>
+      <div><dt>Size</dt><dd class="mm">{{ $d.size }} mm</dd></div>
+      {{ range .Params.facts }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}
+      {{ with .Params.hardware }}<div><dt>You also need</dt><dd><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd></div>{{ end }}
+    </dl>
+    <p class="actions"><a class="btn main" href="{{ $base }}{{ $slug }}.zip" download>Download all STL files</a> <span class="mm">{{ partial "bytes.html" $d.zip_bytes }} zip</span></p>
+  </div>
+</div>
+
+<section class="files" aria-labelledby="files">
+  <h2 id="files">STL files</h2>
+  {{ $sets := slice }}{{ range .Params.downloads }}{{ $sets = $sets | append .set_name }}{{ end }}
+  {{ range $set := uniq $sets }}
+  <h3>{{ $set }}</h3>
+  <ul>
+    {{ range where $.Params.downloads "set_name" $set }}{{ $f := index (where $d.files "name" .name) 0 }}
+    <li><a href="{{ $base }}files/{{ .name }}.stl" download>
+      <img src="{{ $base }}files/{{ .name }}.webp" width="320" height="240" alt="" loading="lazy">
+      <span class="what"><b>{{ .title }}</b><span>{{ .note }}</span><span class="mm">{{ $f.size }} mm</span></span>
+      <span class="get">STL<span class="mm">{{ partial "bytes.html" $f.bytes }}</span></span>
+    </a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+  <p class="license">Free to use for anything, no credit needed: these files are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0</a>.</p>
+</section>
+
+<article class="prose">
+{{ .Content }}
+{{ with .Params.source }}<p><a href="{{ . }}">OpenSCAD source</a></p>{{ end }}
+</article>
+
+<dialog id="viewer" aria-label="3D viewer: {{ .Title }}">
+  <div class="bar"><span>{{ .Title }}</span><button type="button" class="btn" id="close-viewer">Close</button></div>
+</dialog>
+<script src="/js/part.js" defer></script>
+{{ end }}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Labelled pictures of the Cutebot gripper (scad/cutebot_gripper.scad).
+"""Labelled pictures of the Cutebot gripper (gripper/cutebot.scad).
 
     uv run --with pillow tools/cutebot_pics.py
 
@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import robot_pics as rp
 from PIL import Image
 
-SCAD = rp.ROOT / "scad" / "cutebot_gripper.scad"
+SCAD = rp.ROOT / "gripper" / "cutebot.scad"
 rp.SCAD = SCAD
 
 

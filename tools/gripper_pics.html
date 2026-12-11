@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+html, body { margin: 0; height: 100%; background: #fff; font-family: -apple-system, Helvetica, Arial, sans-serif; }
+canvas { display: block; width: 100vw; height: 100vh; }
+svg { position: absolute; left: 0; top: 0; }
+.t { position: fixed; font-size: 15px; line-height: 1.25; color: #1d2226; background: rgba(255,255,255,.92); padding: 3px 6px; border: 1px solid #c7ccd1; border-radius: 4px; max-width: 260px; }
+.t b { display: block; }
+.title { position: fixed; left: 18px; top: 12px; font-size: 20px; font-weight: 700; color: #1d2226; }
+.sub { position: fixed; left: 18px; top: 40px; font-size: 14px; color: #555; max-width: 70vw; }
+</style>
+<canvas id="c"></canvas><svg id="o"></svg>
+<script src="@SITE@/vendor/three-0.147.0.min.js"></script>
+<script src="model.js"></script>
+<script src="labels.js"></script>
+<script>
+// an orthographic copy of the site's scene: same materials and edges; SCALE px/mm if given, else fitted
+// headless Chrome reports a shorter window while the script runs than it screenshots, so the size comes in
+const [W, H] = window.SIZE; const cv = document.getElementById('c'); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(devicePixelRatio); r.setSize(W, H, false); r.setClearColor(0xffffff, 1);
+const scene = new THREE.Scene();
+const iso = new THREE.Vector3(...VIEW.iso).normalize();
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -5000, 5000); cam.up.set(0, 0, 1); scene.add(cam);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f94, 0.7));
+const key = new THREE.DirectionalLight(0xffffff, 0.62); key.position.set(-0.4, 0.6, 1); cam.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.15); fill.position.set(30, -20, 60); scene.add(fill);
+const pts = [];
+VIEW.groups.flatMap(g => g.items).forEach(it => it.meshes.forEach(([name, color]) => {
+  const g0 = new THREE.BufferGeometry(), m = MESHES[name];
+  const b = Uint8Array.from(atob(m.p.replace(/ /g, '')), c => c.charCodeAt(0));
+  const pos = Float32Array.from(new Int16Array(b.buffer), v => v * MESH_Q);
+  const ib = Uint8Array.from(atob(m.i.replace(/ /g, '')), c => c.charCodeAt(0));
+  const idx = m.w === 2 ? new Uint16Array(ib.buffer) : new Uint32Array(ib.buffer);
+  g0.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g0.setIndex(new THREE.BufferAttribute(Uint32Array.from(idx), 1));
+  const g = g0.toNonIndexed(); g.computeVertexNormals();
+  const ghost = it.mode === 'ghost';
+  scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0, polygonOffset: true,
+    polygonOffsetFactor: 1, polygonOffsetUnits: 1, transparent: ghost, opacity: ghost ? 0.25 : 1, depthWrite: !ghost, side: THREE.DoubleSide })));
+  scene.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 20), new THREE.LineBasicMaterial({ color: 0x1d2226, transparent: true, opacity: ghost ? 0.15 : 0.55 })));
+  if (!ghost || window.FIT_GHOST) pts.push(pos);
+}));
+// fit: project every point on the view plane
+const t = new THREE.Vector3(...(window.TARGET || [0, 0, 0]));
+cam.position.copy(t).addScaledVector(iso, 1000); cam.lookAt(t); cam.updateMatrixWorld();
+const inv = cam.matrixWorldInverse, v = new THREE.Vector3();
+let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+pts.forEach(p => { for (let i = 0; i < p.length; i += 3) { v.set(p[i], p[i+1], p[i+2]).applyMatrix4(inv); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } });
+const M = window.MARGIN || [0.08, 0.08, 0.14, 0.06];   // left right top bottom, fractions
+const s = window.SCALE || Math.min(W * (1 - M[0] - M[1]) / (x1 - x0), H * (1 - M[2] - M[3]) / (y1 - y0));
+const cx = (x0 + x1) / 2 - (M[1] - M[0]) / 2 * W / s, cy = (y0 + y1) / 2 + (M[2] - M[3]) / 2 * H / s;
+cam.left = cx - W / 2 / s; cam.right = cx + W / 2 / s; cam.top = cy + H / 2 / s; cam.bottom = cy - H / 2 / s; cam.updateProjectionMatrix();
+r.render(scene, cam);
+// labels: {text, at:[x,y,z] (or null), pos:[fx,fy] of the window}
+const svg = document.getElementById('o'); svg.setAttribute('width', W); svg.setAttribute('height', H);
+function px(p) { v.set(...p).project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
+(window.LABELS || []).forEach(L => {
+  const d = document.createElement('div'); d.className = 't'; d.innerHTML = L.text; document.body.appendChild(d);
+  const lx = L.pos[0] * W, ly = L.pos[1] * H; d.style.left = lx + 'px'; d.style.top = ly + 'px';
+  (L.at ? (Array.isArray(L.at[0]) ? L.at : [L.at]) : []).forEach(a => {
+    const [ax, ay] = px(a), bb = d.getBoundingClientRect();
+    const ex = Math.max(bb.left, Math.min(ax, bb.right)), ey = Math.max(bb.top, Math.min(ay, bb.bottom));
+    svg.insertAdjacentHTML('beforeend', `<line x1="${ex}" y1="${ey}" x2="${ax}" y2="${ay}" stroke="#c0392b" stroke-width="1.6"/><circle cx="${ax}" cy="${ay}" r="3.5" fill="#c0392b"/>`);
+  });
+});
+if (window.TITLE) document.body.insertAdjacentHTML('beforeend', `<div class="title">${TITLE}</div><div class="sub">${window.SUB || ''}</div>`);
+if (window.SCALEBAR) { const L = SCALEBAR * s; svg.insertAdjacentHTML('beforeend', `<line x1="${W-30-L}" y1="${H-24}" x2="${W-30}" y2="${H-24}" stroke="#1d2226" stroke-width="3"/><text x="${W-30-L/2}" y="${H-32}" font-size="13" text-anchor="middle" fill="#1d2226">${SCALEBAR} mm</text>`); }
+document.title = 'done';
+</script>

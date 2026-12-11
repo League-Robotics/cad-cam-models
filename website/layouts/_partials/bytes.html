@@ -1,0 +1,1 @@
+{{ if ge . 1000000 }}{{ printf "%.1f MB" (div (float .) 1000000.0) }}{{ else }}{{ math.Round (div (float .) 1000.0) }} KB{{ end }}

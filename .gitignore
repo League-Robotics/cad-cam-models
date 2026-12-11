@@ -1,6 +1,8 @@
 # Generated viewer pages and meshes (rebuild with tools/make_views.sh, tilt9g/export.sh)
 /view/
 /tilt9g/view/
+# the old gripper projects' views, moved out of view/ (2026-12-10)
+/archive/grippers/views/
 
 # Videos
 /video/

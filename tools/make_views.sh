@@ -1,10 +1,8 @@
 #!/bin/bash
 # Build the browser 3D viewers in view/: self-contained HTML pages (three.js,
 # STLs embedded) with a checkbox and colour per component.
-#   view/servo9g_cube_low.html   9 g servo gripper with the cube_low racket paddles
-#   view/nezha_cube_low.html     Nezha gripper with the same paddles
-#   view/gripper_plate.html      gripper plate on the reflectance sensor
-#   view/front_plate.html        front plate: 9 g gripper built into the sensor plate, two casters
+#   view/gripper_nezha.html      the gripper family's Nezha set (gripper/nezha.scad): the Nezha frame with the
+#                                Cutebot caster post, cube paddles (the can arms hidden until ticked)
 #   view/robot_plates.html       the 11 x 19 plates with the 3x3 and 3x4 holes, sensor under each
 #   view/block_gripper_level.html  the pinned gripper (frame, block, caster post) on the front of the two-plate robot,
 #                                sensor on top of the bottom plate; the frame's 2nd and 3rd wall rows on the block
@@ -19,6 +17,7 @@
 #   view/plug_tail.html          the 4P4C plug-tail PCBs, a checkbox per layer (tools/plug_tail_view.py)
 #   view/l_bracket.html          the 5 x 5 LEGO L bracket, 2L pins in a few holes
 #   view/cutebot_cage.html       LEGO cage round the Cutebot Pro (v3): a closed ring of bulkheads, skirts and front wall, decks over the wheels and the front; robot stand-in from the scan
+#   view/hwline_case.html        LEGO tray for the HiWonder line follower (HWLine), the Robot Garage viewer
 #   view/huskylens_case.html     LEGO tray for the HuskyLens (the Robot Garage viewer, tools/viewer3d: On / Ghost / Off, Explode, Section)
 #   view/tt_case_3.html, tt_case_5.html  LEGO cases for the Red TT motor, 3 and 5 units high, on the 11 x 19 plates (tools/viewer3d)
 #   view/bulb_holder.html        the display bulb holder: body (disc + cage), inner base, flange cap, the lamp in it (tools/viewer3d)
@@ -33,60 +32,27 @@ set -e
 cd "$(dirname "$0")/.."
 T=$(mktemp -d)
 S="openscad --backend=manifold --export-format=binstl"
+command -v openscad > /dev/null || S="/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD --backend=manifold --export-format=binstl"
 one() { $S -o "$T/$1.stl" "${@:2}" 2>&1 | grep -iE '^error|warning:' || true; }
 open_=0; views=()
 for a in "$@"; do [ "$a" = --open ] && open_=1 || views+=("$a"); done
-[ ${#views[@]} -eq 0 ] && views=(servo9g nezha plate front plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens bulb bulbholder)
+[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder)
 
 for v in "${views[@]}"; do case $v in
-servo9g)
-  for c in spline_arm idler_arm left_ext right_ext frame servo axle; do
-    one 9g_$c -D 'servo="9g"' -D 'jaw="nub"' -D 'ext="cube_low"' -D "show=\"$c\"" scad/servo_gripper.scad &
-  done; wait
-  python3 tools/mockup_html.py view/servo9g_cube_low.html "9 g servo gripper, cube_low racket paddles" \
-    "+Left paddle=$T/9g_left_ext.stl:#3cb371" "+Right paddle=$T/9g_right_ext.stl:#2e8b57" \
-    "Spline arm=$T/9g_spline_arm.stl:#f29a00" "Idler arm=$T/9g_idler_arm.stl:#4169e1" \
-    "Frame=$T/9g_frame.stl:#c8c8c8" "Axle=$T/9g_axle.stl:#222222" "9 g servo=$T/9g_servo.stl:#555555:0.6"
-  [ $open_ = 1 ] && open -a "Google Chrome" view/servo9g_cube_low.html ;;
 nezha)
-  for c in motor_nub idler_nub left_ext right_ext frame motor; do
-    one nz_$c -D 'ext="cube_low"' -D "show=\"$c\"" scad/nezha_gripper.scad &
+  for c in motor_nub idler_nub left_ext right_ext frame motor post caster pins; do
+    one nz_$c -D 'ext="cube"' -D "show=\"$c\"" gripper/nezha.scad &
+  done
+  for c in left_ext right_ext; do
+    one nzc_$c -D 'ext="can"' -D 'theta=5' -D "show=\"$c\"" gripper/nezha.scad &
   done; wait
-  python3 tools/mockup_html.py view/nezha_cube_low.html "Nezha gripper, cube_low racket paddles" \
-    "+Left paddle=$T/nz_left_ext.stl:#3cb371" "+Right paddle=$T/nz_right_ext.stl:#2e8b57" \
-    "Motor nub=$T/nz_motor_nub.stl:#f29a00" "Idler nub=$T/nz_idler_nub.stl:#4169e1" \
-    "Frame=$T/nz_frame.stl:#c8c8c8" "Nezha motor=$T/nz_motor.stl:#ff69b4:0.6"
-  [ $open_ = 1 ] && open -a "Google Chrome" view/nezha_cube_low.html ;;
-plate)
-  one plate -D 'part="plate"' scad/gripper_plate.scad
-  for c in pcb brackets back_parts sensors; do one rs_$c -D "part=\"$c\"" scad/reflectance_sensor.scad; done
-  python3 tools/mockup_html.py view/gripper_plate.html "Gripper plate on line sensor" \
-    "+Gripper plate=$T/plate.stl:#7c5cff" "PCB=$T/rs_pcb.stl:#4aa3df" "Brackets=$T/rs_brackets.stl:#eeeeee" \
-    "RJ11 plug + button=$T/rs_back_parts.stl:#2f5fd0" "Sensors=$T/rs_sensors.stl:#222222"
-  [ $open_ = 1 ] && open -a "Google Chrome" view/gripper_plate.html ;;
-front)
-  one fp_part -D 'part="part"' scad/front_plate.scad &
-  one fp_casters -D 'part="casters"' scad/front_plate.scad &
-  one fp_floor -D 'part="floor"' scad/front_plate.scad &
-  for c in pcb brackets back_parts sensors; do one rs_$c -D "part=\"$c\"" scad/reflectance_sensor.scad & done
-  for c in spline_arm idler_arm left_ext right_ext servo axle; do
-    one g_$c -D 'servo="9g"' -D 'jaw="nub"' -D 'ext="cube"' -D "show=\"$c\"" scad/servo_gripper.scad &
-  done; wait
-  for c in spline_arm idler_arm left_ext right_ext servo axle; do
-    one fp_$c -D 'part="gripper_import"' -D "gripper_stl=\"$T/g_$c.stl\"" scad/front_plate.scad &
-  done; wait
-  python3 tools/mockup_html.py view/front_plate.html "Front plate: 9 g gripper built in, two casters" \
-    "Front plate + frame=$T/fp_part.stl:#3cb371" "Casters=$T/fp_casters.stl:#555a60" \
-    "9 g servo=$T/fp_servo.stl:#333333:0.85" \
-    "Spline arm=$T/fp_spline_arm.stl:#f29a00" "Idler arm=$T/fp_idler_arm.stl:#4169e1" \
-    "Left cube arm=$T/fp_left_ext.stl:#9b59b6" "Right cube arm=$T/fp_right_ext.stl:#8e44ad" \
-    "Axle=$T/fp_axle.stl:#222222" \
-    "PCB=$T/rs_pcb.stl:#4aa3df" "Brackets=$T/rs_brackets.stl:#eeeeee" \
-    "RJ11 plug + button=$T/rs_back_parts.stl:#2f5fd0" "Sensors=$T/rs_sensors.stl:#222222" \
-    "Sensor scan (real back)=scad/models/reflectance_sensor_scan.stl:#e0453a:0.55" \
-    "Board top scan (clips, button)=scad/models/reflectance_sensor_top_scan.stl:#f5c518:0.8" \
-    "Floor=$T/fp_floor.stl:#bbbbbb:0.35"
-  [ $open_ = 1 ] && open -a "Google Chrome" view/front_plate.html ;;
+  python3 tools/mockup_html.py view/gripper_nezha.html "Gripper family, Nezha set: the Nezha frame with the Cutebot caster post" \
+    "+Frame=$T/nz_frame.stl:#e8c547" "+Caster post=$T/nz_post.stl:#9b6bc4" "+Pins=$T/nz_pins.stl:#444444" \
+    "+Drive arm (cross hub)=$T/nz_motor_nub.stl:#f29a00" "+Idler arm=$T/nz_idler_nub.stl:#4a7fd0" \
+    "+Left cube jaw=$T/nz_left_ext.stl:#3cb371" "+Right cube jaw=$T/nz_right_ext.stl:#2e8b57" \
+    "-+Left can jaw=$T/nzc_left_ext.stl:#e07b39" "-+Right can jaw=$T/nzc_right_ext.stl:#c9682a" \
+    "+Ball caster=$T/nz_caster.stl:#7d858d" "Nezha motor=$T/nz_motor.stl:#a4abb3:0.8"
+  [ $open_ = 1 ] && open -a "Google Chrome" view/gripper_nezha.html ;;
 plates)
   for h in 3x4 3x3 cans; do
     one pl_$h -D 'part="plate"' -D "hole=\"$h\"" scad/robot_plate.scad &
@@ -111,10 +77,10 @@ robot_level|robot_low|robot_front)
     front) title="Block gripper, front: 16 lower, the frame's top row on the block's lower row, paddles 0.4 off the ground" ;;
   esac
   for c in frame block post pins servo spline_arm idler_arm left_ext right_ext axle caster bottom_plate top_plate motors pcb brackets back_parts sensors floor; do
-    one bg_$c -D 'ext="cube"' -D "stance=\"$st\"" -D "show=\"$c\"" scad/block_gripper.scad &
+    one bg_$c -D 'ext="cube"' -D "stance=\"$st\"" -D "show=\"$c\"" gripper/two_plate.scad &
   done
   for c in left_ext right_ext; do   # the can arms (theta 0, the Jaws slider turns them), hidden until ticked
-    one bgc_$c -D 'ext="can"' -D 'theta=0' -D "stance=\"$st\"" -D "show=\"$c\"" scad/block_gripper.scad &
+    one bgc_$c -D 'ext="can"' -D 'theta=0' -D "stance=\"$st\"" -D "show=\"$c\"" gripper/two_plate.scad &
   done; wait
   L="pivot=12,-21.9,1"; R="pivot=-12,-21.9,-1"   # the spline and idler axles (robot x, y) and each arm's sense
   python3 tools/mockup_html.py view/$name.html "$title" \
@@ -131,10 +97,10 @@ robot_level|robot_low|robot_front)
   [ $open_ = 1 ] && open -a "Google Chrome" view/$name.html ;;
 cutebot)
   for c in frame tab post pins servo spline_arm idler_arm left_ext right_ext axle caster cutebot floor; do
-    one cb_$c -D 'ext="cube"' -D "show=\"$c\"" scad/cutebot_gripper.scad &
+    one cb_$c -D 'ext="cube"' -D "show=\"$c\"" gripper/cutebot.scad &
   done
   for c in left_ext right_ext; do   # the can arms (theta 0, the Jaws slider turns them), hidden until ticked
-    one cbc_$c -D 'ext="can"' -D 'theta=0' -D "show=\"$c\"" scad/cutebot_gripper.scad &
+    one cbc_$c -D 'ext="can"' -D 'theta=0' -D "show=\"$c\"" gripper/cutebot.scad &
   done; wait
   L="pivot=12,-22.3,1"; R="pivot=-12,-22.3,-1"   # the spline and idler axles (robot x, y) and each arm's sense
   python3 tools/mockup_html.py view/cutebot_gripper.html "Cutebot gripper: three prints pinned together (frame, tab, caster post) on the Cutebot Pro's nose" \
@@ -202,6 +168,12 @@ bulbholder)
   sed "s|@STL@|$T/bh|" tools/viewer3d/bulb_holder.json > "$T/bh/config.json"
   uv run -q --with numpy python tools/viewer3d/pack.py "$T/bh/config.json" view/bulb_holder.html
   [ $open_ = 1 ] && open -a "Google Chrome" view/bulb_holder.html ;;
+hwline)
+  mkdir -p "$T/hw"
+  for c in case pcb sensors sockets top leds button; do $S -o "$T/hw/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/hwline_case.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/hw|" tools/viewer3d/hwline_case.json > "$T/hw/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/hw/config.json" view/hwline_case.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/hwline_case.html ;;
 huskylens)
   mkdir -p "$T/hl"
   for c in case board parts screws; do $S -o "$T/hl/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/huskylens_case.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait

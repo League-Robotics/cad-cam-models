@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- build.py opens this in headless Chrome to draw the pictures. Not published. -->
+<meta charset="utf-8">
+<style>html, body { margin: 0; height: 100%; background: transparent; } canvas { display: block; }</style>
+<canvas id="c"></canvas>
+<script src="@SITE@/vendor/three-0.147.0.min.js"></script>
+<script src="model.js"></script>
+<script src="@SITE@/js/scene.js"></script>
+<script>
+  window.STILL = true;
+  // the size comes in the address (#w,h): headless Chrome reports a shorter window while the
+  // script runs than the one it screenshots, and a canvas sized to that came out stretched
+  const [W, H] = location.hash.slice(1).split(',').map(Number), c = document.getElementById('c');
+  c.style.width = W + 'px'; c.style.height = H + 'px';
+  const s = partScene(c);
+  s.renderer.setPixelRatio(devicePixelRatio);
+  s.size(W, H); s.stillView(); s.draw();
+</script>

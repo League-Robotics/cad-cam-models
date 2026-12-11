@@ -1,0 +1,6 @@
+# made by build.py
+/www/
+/generated/
+/.cache/
+/resources/
+.hugo_build.lock

@@ -31,7 +31,7 @@
 // way of the access holes in both bottom plates. Then slide the bottom nub
 // in and push the 3L axle up through P2, the nub and P1.
 
-include <../scad/servo_gripper.scad>
+include <../gripper/lib/servo_frame.scad>
 include <../scad/lego.scad>
 use <pan9g.scad>
 

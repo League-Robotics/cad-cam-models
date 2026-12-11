@@ -7,8 +7,8 @@ again with OpenSCAD; the page reloads the newest STL on its own.
 
 view/targets.txt has one target per line, `name: file.scad var=value ...`:
 
-    left_arm: scad/gripper.scad part="left"
-    nezha_frame: scad/nezha_gripper.scad part="frame"
+    left_arm: gripper/lib/gears.scad part="left"
+    nezha_frame: gripper/nezha.scad part="frame"
 
 Each var=value becomes a -D override and the STL lands in view/<name>.stl.
 
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 VIEW = ROOT / "view"
 TARGETS = VIEW / "targets.txt"
 WATCH = [ROOT / "scad"]
-DEFAULT_TARGETS = 'left_arm: scad/gripper.scad part="left"\n'
+DEFAULT_TARGETS = 'left_arm: gripper/lib/gears.scad part="left"\n'
 
 args = sys.argv[1:]
 port = "8766"

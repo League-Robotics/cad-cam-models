@@ -1,0 +1,7 @@
+{{ $slug := .File.ContentBaseName }}{{ $d := index hugo.Data.parts $slug }}{{ $ready := .Params.downloads }}
+<li class="card{{ if not $ready }} later{{ end }}">
+  <div class="pic"><img src="/{{ $slug }}/iso.webp" width="880" height="660" alt="" loading="lazy"></div>
+  <h3>{{ if $ready }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h3>
+  <p>{{ .Params.summary }}</p>
+  <p class="meta"><span class="mm">{{ $d.size }} mm</span>{{ if eq .Params.status "draft" }}<span>Draft design</span>{{ end }}{{ if not $ready }}<span>Files not posted yet</span>{{ end }}</p>
+</li>

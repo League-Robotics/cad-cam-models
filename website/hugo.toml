@@ -1,0 +1,36 @@
+baseURL = "https://3d.busboom.org/"
+locale = "en-us"
+title = "3d.busboom.org"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+# every part lives at /<slug>/ for good: people will have the links
+[permalinks.page]
+parts = "/:contentbasename/"
+
+[[params.groups]]
+id = "grippers"
+name = "Grippers"
+[[params.groups]]
+id = "frames"
+name = "Frames and brackets"
+[[params.groups]]
+id = "cameras"
+name = "Cameras and sensors"
+[[params.groups]]
+id = "electronics"
+name = "Cases and stands"
+[[params.groups]]
+id = "machines"
+name = "CNC and printer parts"
+
+# static/ and data/ are partly made by build.py, in generated/
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "generated/static"
+target = "static"
+[[module.mounts]]
+source = "generated/data"
+target = "data"

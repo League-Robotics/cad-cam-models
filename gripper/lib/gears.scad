@@ -206,9 +206,9 @@ gear_y = 21.0;                 // world y of the part's motor-side face (0.4 cle
 module frame_1u() {
   big = 1000;
   union() {
-    intersection() { import("models/nezha_frame.stl"); translate([-big / 2, 13.2, -big / 2]) cube(big); }
+    intersection() { import("../../scad/models/nezha_frame.stl"); translate([-big / 2, 13.2, -big / 2]) cube(big); }
     translate([0, 8, 0])
-      intersection() { import("models/nezha_frame.stl"); translate([-big / 2, 5.21 - big, -big / 2]) cube(big); }
+      intersection() { import("../../scad/models/nezha_frame.stl"); translate([-big / 2, 5.21 - big, -big / 2]) cube(big); }
   }
 }
 
@@ -243,7 +243,7 @@ else {
   color("royalblue") right_arm(theta);
   on_axis(motor_axis) axle();
   on_axis(idler_axis) axle();
-  color("hotpink") import("models/nezha_motor.stl");
+  color("hotpink") import("../../scad/models/nezha_motor.stl");
   color("lightgray") frame();
   if (show_can) %on_axis((motor_axis + idler_axis) / 2 + [0, ring_cy]) translate([0, 0, -40])
     cylinder(d = 66, h = 115, $fn = 96);

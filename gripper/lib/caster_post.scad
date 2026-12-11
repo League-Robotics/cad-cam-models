@@ -30,7 +30,7 @@
 //     include <caster_post.scad>   (after lego.scad)
 //     caster_post(y_face, [floor_z0, floor_z1], [-8, 8], caster_top_z, post_min_depth(arm_z, caster_top_z), "level");
 
-use <models/ev3_ball_caster/files/BallBearingSmall_1905_offset_4.scad>
+use <../../scad/models/ev3_ball_caster/files/BallBearingSmall_1905_offset_4.scad>
 
 /* [EV3 ball caster, measured] */
 caster_beam_t = 7.8;            // the one-unit beam on top

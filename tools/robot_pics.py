@@ -3,7 +3,7 @@
 
     uv run --with pillow tools/robot_pics.py [stances] [pieces]
 
-Renders scad/block_gripper.scad with OpenSCAD's orthographic camera at a
+Renders gripper/two_plate.scad with OpenSCAD's orthographic camera at a
 known scale (half the image height = dist * tan(11.25 deg) model units) and
 draws the labels, leaders and dimensions over the renders with Pillow
 (cutebot_pics.py borrows these):
@@ -22,7 +22,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-SCAD = ROOT / "scad" / "block_gripper.scad"
+SCAD = ROOT / "gripper" / "two_plate.scad"
 OUT = ROOT / "view"
 TAN = math.tan(math.radians(11.25))
 ROT = {"right": (90, 0, 90), "top": (0, 0, 180), "front": (90, 0, 0), "iso": (62, 0, 30)}

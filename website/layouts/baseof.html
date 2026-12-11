@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ .Title }} · {{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Description }}{{ end }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Description }}{{ end }}">
+{{ if .IsPage }}<meta property="og:image" content="{{ printf "%siso.webp" .Permalink }}">{{ end }}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="top"><a class="site" href="/">3d.busboom.org</a></header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer class="foot">
+<p>The OpenSCAD sources for many of these parts are <a href="https://github.com/League-Robotics/cad-cam-models">on GitHub</a>.</p>
+<p>The STL files here are free to use under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0</a>.</p>
+<p>LEGO is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this site.</p>
+</footer>
+</body>
+</html>

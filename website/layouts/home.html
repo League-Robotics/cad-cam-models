@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="intro">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</div>
+{{ $parts := where site.RegularPages "Section" "parts" }}
+<nav class="jump" aria-label="Kinds of part">
+  {{ range site.Params.groups }}<a href="#{{ .id }}">{{ .name }}</a>{{ end }}
+</nav>
+{{ range $g := site.Params.groups }}
+<section class="group" id="{{ $g.id }}" aria-labelledby="h-{{ $g.id }}">
+  <h2 id="h-{{ $g.id }}">{{ $g.name }}</h2>
+  <ul class="cards">
+    {{ range (where $parts "Params.group" $g.id).ByWeight }}{{ partial "card.html" . }}{{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

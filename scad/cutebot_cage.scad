@@ -71,7 +71,7 @@
 // caster against the robot stand-in: empty = clear), "print_<piece>" (on the bed).
 
 include <lego.scad>
-include <caster_post.scad>
+include <../gripper/lib/caster_post.scad>
 include <cutebot_outline.scad>
 
 /* [View] */

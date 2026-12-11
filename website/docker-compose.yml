@@ -1,0 +1,8 @@
+# The local copy, http://127.0.0.1:8782. The public one is deployed from the network repo.
+services:
+  site:
+    build: .
+    image: 3d-site:local
+    container_name: 3d-site-local
+    restart: unless-stopped
+    ports: ["127.0.0.1:8782:80"]

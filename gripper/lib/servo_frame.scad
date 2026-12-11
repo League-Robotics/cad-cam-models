@@ -27,8 +27,8 @@
 // sideways first, the spline arm's recess riding over the tapered tube; then
 // the frame goes down over the servo with the spline entering the socket.
 
-use <gripper.scad>
-use <swap_gripper.scad>
+use <gears.scad>
+use <jaws.scad>
 
 /* [Pose] */
 theta = -6 + 96 * (0.5 - 0.5 * cos(360 * $t));
@@ -281,7 +281,7 @@ module servo_model() {
       translate([0, 0, spline_top - spline_base - 3]) cylinder(d = 1.9, h = 4);
     }
   }
-  else import("models/standard_servo.stl");
+  else import("../../scad/models/standard_servo.stl");
 }
 
 module box(x, y, z) translate([x[0], y[0], z[0]]) cube([x[1] - x[0], y[1] - y[0], z[1] - z[0]]);

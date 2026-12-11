@@ -23,11 +23,11 @@
 // The right-hand parts are the left mirrored (x -> -x) and flipped
 // (z -> arm_t - z), as gripper.scad does with its arms.
 
-use <gripper.scad>
+use <gears.scad>
 
 /* [Show] */
 // "nub", "arm", "jaw" (nub + arm, left), "exploded", "pair",
-// "print" (arm `arm`, hand `side`) or "nub_print" (LEGO-axle gear arm, grippers/arms, hand `side`)
+// "print" (arm `arm`, hand `side`) or "nub_print" (LEGO-axle gear arm, gripper/stl/arms, hand `side`)
 part = "pair";
 arm = "cube";         // "can", "cube", "cube_low", "cube_short", "ball"
 side = -1;            // -1 left, 1 right
@@ -374,7 +374,7 @@ else if (part == "arm") handed(side) arm_part(arm, side);
 else if (part == "jaw") jaw(side, arm);
 else if (part == "exploded") jaw(-1, arm, 16);
 else if (part == "print") print_arm(arm, side);
-else if (part == "nub_print") hand_label(side) nub_arm(side);   // grippers/arms, z = 0 on the bed
+else if (part == "nub_print") hand_label(side) nub_arm(side);   // gripper/stl/arms, z = 0 on the bed
 else if (part == "pair") {
   pair(arm, theta);
   if (arm == "ball") %translate([0, cup_yc, zc]) sphere(d = ball_d);
