@@ -147,6 +147,14 @@ function top_hole_ok(x, z) = centred
 front_skip = [];
 function front_skipped(z) = len([for (s = front_skip) if (abs(s - z) < 0.01) 1]) > 0;
 front_hole_depth = 8;   // half a 2L pin
+// centred: the floor's back edge (the edge against a plate's front edge when the
+// floor lies flush beside it) alternates as a plate's edge does (2026-12-11):
+// horizontal blind holes into its back face at mid-thickness, in the jaw
+// column (mesh_z, on the plate's centre line) and every second column from it,
+// so they meet the 19 x 11 plate's horizontal edge holes (its even edge cells:
+// 0, +-16); the back row's vertical holes are left out in those columns.
+back_edge_z = centred ? [for (z = grid_z) if (abs(round((z - mesh_z) / 8)) % 2 == 0) z] : [];
+function back_edge(z) = len([for (s = back_edge_z) if (abs(s - z) < 0.01) 1]) > 0;
 wall_x = [body[0] / 2 + 0.3, square_top ? top_x[1] : max(body[0] / 2 + 0.3 + 7.8, upper_wall_x0 + 4.3)];
 frame_z = [-tab_z, square_top ? top_z[1] : max(tab_z, idler_axis + 6)];   // frame ends
 // The LEGO face prints on the bed. The 9 g wall is 11.65 thick and lifted at
@@ -413,13 +421,15 @@ module frame() {
     // square top: pin holes down through it, counterbored on top; those over
     // the upper wall end 1 mm into it. The idler's place is the axle hole.
     if (square_top) for (x = top_rows_x, z = top_holes_z)
-      if (top_hole_ok(x, z) && !top_skipped(x, z)) translate([x, top_y0 - 1, z]) rotate([-90, 0, 0]) {
+      if (top_hole_ok(x, z) && !top_skipped(x, z) && !(abs(x - top_rows_x[2]) < 0.01 && back_edge(z))) translate([x, top_y0 - 1, z]) rotate([-90, 0, 0]) {
         cylinder(d = pin_hole, h = plate_t + 2);
         translate([0, 0, plate_t + 1 - pin_cb_h]) cylinder(d = pin_cb_d, h = pin_cb_h + 1);
       }
     // centred: the front row's holes go in from the top plate's front face
     if (centred) for (z = grid_z) if (!front_skipped(z))
       translate([top_x[0], top_y0 + plate_t / 2, z]) lego_blind_hole_x(front_hole_depth);
+    // centred: the floor's back-edge holes, in from the back face
+    for (z = back_edge_z) translate([top_x[1], top_y0 + plate_t / 2, z]) mirror([1, 0, 0]) lego_blind_hole_x(front_hole_depth);
     // LEGO pin holes, counterbored on the outside
     for (y = lego_y, z = lego_z) if (lego_hole_ok(y, z)) translate([0, y, z])
       lego_hole_x(lego_through ? wall_x[0] : wall_x[1] - 7.8, wall_x[1]);

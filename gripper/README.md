@@ -25,6 +25,13 @@ in [archive/grippers/](../archive/grippers/).
 Every pair of jaws fits every frame's gear arms. The two-plate robot and the
 Cutebot Pro use the same frame and differ only in the mount and post.
 
+The 9 g frame's floor can also pin flush onto the front edge of a 19 × 11
+plate (2026-12-11). Its back edge alternates like a plate's edge. There are
+horizontal blind holes in the floor's back face at mid-thickness: one in the
+jaws' column, which sits on the plate's centre line, and one 16 to each side.
+These meet the plate's edge holes at 0 and ±16. The floor's back row has no
+vertical holes in those three columns (`back_edge_z` in `lib/servo_frame.scad`).
+
 ## What to print, by robot
 
 | Robot | Prints | Also needed |
