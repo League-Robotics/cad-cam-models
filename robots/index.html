@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nezha robots</title>
+<style>
+:root { color-scheme: light dark; --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --mute: #6b6b70; --line: #e2e0da; --accent: #c0392b; }
+@media (prefers-color-scheme: dark) { :root { --bg: #17171a; --card: #222226; --ink: #ececee; --mute: #9a9aa2; --line: #333338; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px clamp(16px, 4vw, 48px) 48px; background: var(--bg); color: var(--ink);
+       font: 15px/1.45 -apple-system, system-ui, sans-serif; }
+header { max-width: 1240px; margin: 0 auto 28px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--mute); max-width: 70ch; }
+.grid { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f7f7f7; display: block; }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+h2 { font-size: 18px; margin: 0; }
+.what { color: var(--mute); margin: 0; }
+.size { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.status { font-size: 13px; color: var(--mute); }
+.status.draft { color: var(--accent); }
+.src { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--mute); word-break: break-word; }
+.links { margin-top: auto; padding-top: 8px; display: flex; gap: 14px; }
+.links a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); }
+</style></head><body>
+<header><h1>Nezha robots</h1>
+<p>Robots assembled from the Nezha parts (<a href="../nezha_parts/index.html">the parts</a>). Click a picture for the 3D viewer.
+3 robots · built 2026-12-11.</p></header>
+<main class="grid">
+<article class="card">
+<a href="view/classic.html"><img src="img/classic.png" alt="Classic, isometric view"></a>
+<div class="body"><h2>Classic</h2><p class="what">Two plates, motors between them, reflectance sensor and ball caster in front</p>
+<div class="size">121 × 176 × 108 mm</div>
+<div class="status draft">FIRST DRAFT, 2026-12-11</div>
+<div class="src">robots/classic.scad (photos: ref/nezha_parts/20261211-103548..103618)</div>
+<div class="links"><a href="view/classic.html">3D viewer</a><a href="stl/classic/">STLs</a></div></div>
+</article>
+<article class="card">
+<a href="view/gripper.html"><img src="img/gripper.png" alt="Gripper, isometric view"></a>
+<div class="body"><h2>Gripper</h2><p class="what">The classic chassis with the 9 g servo gripper and ring jaws on the front</p>
+<div class="size">121 × 286 × 108 mm</div>
+<div class="status draft">FIRST DRAFT, 2026-12-11</div>
+<div class="src">robots/gripper.scad + gripper/two_plate.scad (photos: ref/nezha_parts/20261211-103703..103724)</div>
+<div class="links"><a href="view/gripper.html">3D viewer</a><a href="stl/gripper/">STLs</a></div></div>
+</article>
+<article class="card">
+<a href="view/portal.html"><img src="img/portal.png" alt="Portal, isometric view"></a>
+<div class="body"><h2>Portal</h2><p class="what">Student design: narrow two-panel chassis, the brick in a beam portal, cube paddle gripper</p>
+<div class="size">105 × 214 × 120 mm</div>
+<div class="status draft">FIRST DRAFT, 2026-12-11</div>
+<div class="src">robots/portal.scad + gripper/two_plate.scad (photos: ref/nezha_parts/20261211-103627..103651)</div>
+<div class="links"><a href="view/portal.html">3D viewer</a><a href="stl/portal/">STLs</a></div></div>
+</article>
+</main></body></html>

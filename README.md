@@ -21,6 +21,13 @@ reflectance and colour sensors), for laying out whole robots. See
 [nezha_parts/README.md](nezha_parts/README.md); `nezha_parts/index.html` is the
 contact sheet, rebuilt with `uv run nezha_parts/build.py`.
 
+## Nezha robots: `robots/`
+
+Whole robots assembled from the parts collection and LEGO pieces (the classic
+two-plate robot, and the same with the servo gripper), to generate variants
+from. See [robots/README.md](robots/README.md); `robots/index.html` shows them,
+rebuilt with `uv run robots/build.py`.
+
 ## Other printable parts: `grippers/`
 
 | Folder | What | Parts |

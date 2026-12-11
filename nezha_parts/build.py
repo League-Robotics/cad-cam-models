@@ -184,7 +184,7 @@ def viewer(p, stl_dir, html, size):
     cfg = {
         "title": f"{p['name']}: {p['what']}",
         "sub": f"{p['status']}. Source: {p['source']}.",
-        "stl_dir": str(stl_dir), "size_of": [c[0] for c in components(p)],
+        "stl_dir": str(stl_dir), "size_of": [c[0] for c in components(p)], "q": p.get("q", 0.004),
         "size_note": "outside (x × y × z)", "axes": p["axes"], "ends": p["ends"],
         "groups": [{"name": g, "items": [{"id": n, "label": label, "note": note, "meshes": [[n, colour]]}
                                          for n, colour, label, note in cs]} for g, cs in p["groups"]],
