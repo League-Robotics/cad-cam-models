@@ -86,7 +86,7 @@ ROBOTS = [
     },
     {
         "slug": "portal", "name": "Portal",
-        "what": "Student design: narrow two-panel chassis, the brick in a beam portal, cube paddle gripper",
+        "what": "Student design: two-panel chassis, the brick under two printed supports, cube paddle gripper",
         "file": HERE / "portal.scad",
         "source": "robots/portal.scad + gripper/two_plate.scad (photos: ref/nezha_parts/20261211-103627..103651)",
         "status": "FIRST DRAFT, 2026-12-11", "q": 0.005,
@@ -94,10 +94,9 @@ ROBOTS = [
         "two_plate": {"dir": "two_plate_cube", "args": ["-D", 'ext="cube"', "-D", 'stance="level"', "-D", 'sensor_mount="top"'],
                       "comps": ["block", "frame", "servo", "spline_arm", "idler_arm", "left_ext", "right_ext", "axle"]},
         "groups": [
-            ("Chassis", [("deck", "#2456d6", "Deck", "9 × 12 (blue beams in the robot)"),
+            ("Chassis", [("deck", "#2456d6", "Deck", "11 × 12 (blue beams in the robot)"),
                          ("bottom_panel", "#8e5bd6", "Bottom panel", "9 × 12"),
-                         ("uprights", "#2456d6", "Uprights", "8L beams at the brick's corners"),
-                         ("crossbeams", "#2456d6", "Cross beams", "11L, front and back")]),
+                         ("supports", "#2456d6", "Supports", "Two printed U frames over the brick, feet pinned into the deck")]),
             ("Motors", MOTORS[1]), wheels("#8e5bd6"), BRICK,
             ("Gripper", [("block", "#3ad16b", "Mount block", "Printed"), ("frame", "#3ad16b", "Servo frame", "Printed"),
                          ("servo", "#3a3d42", "9 g servo", ""), ("spline_arm", "#3ad16b", "Driven arm", ""),

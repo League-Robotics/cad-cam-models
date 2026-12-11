@@ -8,7 +8,7 @@ Open [index.html](index.html) for a picture of each robot and its 3D viewer.
 |---|---|---|
 | Classic | `classic.scad` | The standard two-plate robot: motors between two 11 x 19 plates, socket ends forward, axle at row 9; the top plate a "3x3" cut plate turned end for end (hole at rows 12-14); the brick over the wheels, its back end just over the hole; reflectance sensor back up on the bottom plate's front edge; EV3 ball caster on a printed bar in the plate's front-edge holes; corner spacers at the back |
 | Gripper | `gripper.scad` | The same chassis with the 9 g servo gripper (ring jaws) from `gripper/two_plate.scad` on the front, the motors' outputs forward (axle at row 7), the brick across the back |
-| Portal | `portal.scad` | A student design: a purple 9 x 12 panel under and a blue 9 x 12 deck over the motors (outputs forward, axle at row 5), the brick in a portal of 8L uprights and 11L cross beams, the cube-paddle gripper on the front, the caster on a bar at the back |
+| Portal | `portal.scad` | A student design: a purple 9 x 12 panel under and a blue 11 x 12 deck over the motors (outputs forward, axle at row 5, faces on the deck's edge), the brick behind the axle (its centre between the wheels and the caster), two printed U supports over it (legs on the deck's outer columns, L-feet pinned into the deck), the cube-paddle gripper on the front, the caster on a bar at the back |
 
 All are FIRST DRAFTS from the photos in `ref/nezha_parts/` (the un-prefixed ones).
 

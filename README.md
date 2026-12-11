@@ -28,6 +28,13 @@ two-plate robot, and the same with the servo gripper), to generate variants
 from. See [robots/README.md](robots/README.md); `robots/index.html` shows them,
 rebuilt with `uv run robots/build.py`.
 
+## Cutebots: `cutebots/`
+
+Models of the Elecfreaks Cutebot Pro and the round Cutebot (first draft,
+2026-12-11), from the Carvera scan of both robots. See
+[cutebots/README.md](cutebots/README.md); `cutebots/view/` has the 3D viewers,
+rebuilt with `uv run cutebots/build.py`.
+
 ## Other printable parts: `grippers/`
 
 | Folder | What | Parts |
