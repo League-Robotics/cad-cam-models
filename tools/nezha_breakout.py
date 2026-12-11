@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["manifold3d", "numpy", "trimesh"]
+# dependencies = ["manifold3d==3.2.1", "numpy", "trimesh"]  # 3.3 renamed cylinder()'s circular_segments
 # ///
 """A clean, low-poly CAD model of the ELECFREAKS Nezha Breakout Board V2 with a micro:bit in it.
 
@@ -201,10 +201,10 @@ def body():
     hump = hump ^ rbox(X0, X1, Y_BASE, RIDGE_TOP + 1, Z0, Z1)          # round its corners like the body
     b = rbox(X0, X1, Y_BASE, Y_BODY, Z0, Z1) + hump
     cuts = [socket_window(f, u, -1, 9.0) for f, u in socket_sites()]
-    # The micro:bit's slot under the ridge, the bay beneath the board, and the notch at the
-    # end that leaves its USB socket reachable.
+    # The micro:bit's slot under the ridge and the notch at the end that leaves its USB socket
+    # reachable. The case is solid up to the shelf under the board: there is no bay beneath it
+    # (the user, 2026-12-11).
     cuts.append(box(X_HUMP - 1, X_HUMP + 6.2, MB_Y0 - 0.3, MB_Y1 + 0.5, ZC - MB_W / 2 - 0.3, ZC + MB_W / 2 + 0.3))
-    cuts.append(box(X0 + 2.6, X_HUMP + 0.01, -3.5, Y_BODY + 1, ZC - 20, ZC + 20))
     cuts.append(box(X0 - 1, X0 + 2.7, 5.0, Y_BODY + 1, ZC - 16, ZC + 16))
     # Four status LEDs.
     cuts += [cyl_y(15.8, z, 0.55, HUMP_TOP - 0.4, HUMP_TOP + 1, 8) for z in (13.0, 15.5, 18.0, 20.5)]

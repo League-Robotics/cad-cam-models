@@ -1,7 +1,7 @@
 ---
 title: Nezha brick cage
 summary: A cage around the Nezha breakout board, so it can be mounted any way up. Four flat prints and 11 LEGO pins.
-group: frames
+group: robots
 weight: 20
 status: draft
 source: https://github.com/League-Robotics/cad-cam-models/blob/main/scad/brick_frame.scad

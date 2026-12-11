@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nezha parts</title>
+<style>
+:root { color-scheme: light dark; --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --mute: #6b6b70; --line: #e2e0da; --accent: #c0392b; }
+@media (prefers-color-scheme: dark) { :root { --bg: #17171a; --card: #222226; --ink: #ececee; --mute: #9a9aa2; --line: #333338; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px clamp(16px, 4vw, 48px) 48px; background: var(--bg); color: var(--ink);
+       font: 15px/1.45 -apple-system, system-ui, sans-serif; }
+header { max-width: 1240px; margin: 0 auto 28px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--mute); max-width: 70ch; }
+.grid { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f7f7f7; display: block; }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+h2 { font-size: 18px; margin: 0; }
+.what { color: var(--mute); margin: 0; }
+.size { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.status { font-size: 13px; color: var(--mute); }
+.status.draft { color: var(--accent); }
+.src { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--mute); word-break: break-word; }
+.links { margin-top: auto; padding-top: 8px; display: flex; gap: 14px; }
+.links a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); }
+</style></head><body>
+<header><h1>Nezha parts</h1>
+<p>The parts we build robots from, each modelled to size with its LEGO holes on the 8 mm grid. Click a picture for the 3D viewer.
+5 parts · built 2026-12-11.</p></header>
+<main class="grid">
+<article class="card">
+<a href="view/nezha_brick.html"><img src="img/nezha_brick.png" alt="Nezha brick, isometric view"></a>
+<div class="body"><h2>Nezha brick</h2><p class="what">ELECFREAKS Nezha Breakout Board V2 with its micro:bit</p>
+<div class="size">80.0 × 60.0 × 43.7 mm</div>
+<div class="status">Envelope caliper-measured, holes and sockets from a scan</div>
+<div class="src">tools/nezha_breakout.py → scad/models/nezha_breakout_v2.glb</div>
+<div class="links"><a href="view/nezha_brick.html">3D viewer</a><a href="stl/nezha_brick/">STLs</a></div></div>
+</article>
+<article class="card">
+<a href="view/nezha_motor.html"><img src="img/nezha_motor.png" alt="Nezha motor, isometric view"></a>
+<div class="body"><h2>Nezha motor</h2><p class="what">ELECFREAKS Nezha smart motor</p>
+<div class="size">71.6 × 33.6 × 23.6 mm</div>
+<div class="status">Box and holes from the old mesh; output, boss and socket from photos (2026-12-11)</div>
+<div class="src">scad/nezha_motor.scad (photos: ref/nezha_parts/Motor-*)</div>
+<div class="links"><a href="view/nezha_motor.html">3D viewer</a><a href="stl/nezha_motor/">STLs</a></div></div>
+</article>
+<article class="card">
+<a href="view/wheel_hub_80mm.html"><img src="img/wheel_hub_80mm.png" alt="80 mm wheel hub, isometric view"></a>
+<div class="body"><h2>80 mm wheel hub</h2><p class="what">Wheel hub for the Nezha motor (downloaded model)</p>
+<div class="size">88.2 × 88.2 × 15.2 mm</div>
+<div class="status">As downloaded, moved to its axis</div>
+<div class="src">scad/models/wheel_hub_80mm.stl (from ~/Downloads/80mm Wheel Hub.stl)</div>
+<div class="links"><a href="view/wheel_hub_80mm.html">3D viewer</a><a href="stl/wheel_hub_80mm/">STLs</a></div></div>
+</article>
+<article class="card">
+<a href="view/reflectance_sensor.html"><img src="img/reflectance_sensor.png" alt="Reflectance sensor, isometric view"></a>
+<div class="body"><h2>Reflectance sensor</h2><p class="what">4-channel line sensor with its three LEGO brackets</p>
+<div class="size">72.0 × 47.8 × 23.8 mm</div>
+<div class="status">From a scan; PCB thickness and sensor bodies guessed</div>
+<div class="src">scad/reflectance_sensor.scad</div>
+<div class="links"><a href="view/reflectance_sensor.html">3D viewer</a><a href="stl/reflectance_sensor/">STLs</a></div></div>
+</article>
+<article class="card">
+<a href="view/colour_sensor.html"><img src="img/colour_sensor.png" alt="Colour sensor, isometric view"></a>
+<div class="body"><h2>Colour sensor</h2><p class="what">ELECFREAKS PlanetX colour sensor (Colour V2.0)</p>
+<div class="size">57.6 × 24.0 × 19.0 mm</div>
+<div class="status draft">FIRST DRAFT from photos, 2026-12-11</div>
+<div class="src">scad/colour_sensor.scad (photos: ref/nezha_parts/)</div>
+<div class="links"><a href="view/colour_sensor.html">3D viewer</a><a href="stl/colour_sensor/">STLs</a></div></div>
+</article>
+</main></body></html>

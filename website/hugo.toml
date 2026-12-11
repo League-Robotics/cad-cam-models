@@ -12,6 +12,9 @@ parts = "/:contentbasename/"
 id = "grippers"
 name = "Grippers"
 [[params.groups]]
+id = "robots"
+name = "Robots"
+[[params.groups]]
 id = "frames"
 name = "Frames and brackets"
 [[params.groups]]
