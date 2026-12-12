@@ -21,6 +21,9 @@
 #   view/huskylens_case.html     LEGO tray for the HuskyLens (the Robot Garage viewer, tools/viewer3d: On / Ghost / Off, Explode, Section)
 #   view/tt_case_3.html, tt_case_5.html  LEGO cases for the Red TT motor, 3 and 5 units high, on the 11 x 19 plates (tools/viewer3d)
 #   view/bulb_holder.html        the display bulb holder: body (disc + cage), inner base, flange cap, the lamp in it (tools/viewer3d)
+#   view/cute_cage_one.html      the Cute Cage in one print, with its screws, the caster and the robot (tools/viewer3d)
+#   view/battery_base.html       the one-unit base under the USB battery (tools/viewer3d)
+#   view/cutebot_pro_stand.html  bench stand under the Cutebot Pro, wheels off the table (tools/viewer3d)
 #   view/bulb.html               the display lamp the bulb holder is built round (tools/viewer3d)
 # Usage: bash tools/make_views.sh [view ...]   (default: all; add --open to open them)
 #
@@ -36,7 +39,7 @@ command -v openscad > /dev/null || S="/Applications/OpenSCAD.app/Contents/MacOS/
 one() { $S -o "$T/$1.stl" "${@:2}" 2>&1 | grep -iE '^error|warning:' || true; }
 open_=0; views=()
 for a in "$@"; do [ "$a" = --open ] && open_=1 || views+=("$a"); done
-[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder)
+[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder cutecageone batterybase cutebotstand)
 
 for v in "${views[@]}"; do case $v in
 nezha)
@@ -147,6 +150,13 @@ batteryframe)
     "Half A=$T/bat_half_a.stl:#f29a00" "Half B=$T/bat_half_b.stl:#4169e1" "2L pins=$T/bat_pins.stl:#333333" \
     "+USB battery=$T/bat_battery.stl:#eeeeee:0.85"
   [ $open_ = 1 ] && open -a "Google Chrome" view/battery_frame.html ;;
+batterybase)
+  mkdir -p "$T/bb"
+  $S -o "$T/bb/base.stl" -D 'part="base"' scad/battery_frame.scad 2>&1 | grep -iE '^error|warning:' || true &
+  $S -o "$T/bb/battery.stl" -D 'part="base_battery"' scad/battery_frame.scad 2>&1 | grep -iE '^error|warning:' || true & wait
+  sed "s|@STL@|$T/bb|" tools/viewer3d/battery_base.json > "$T/bb/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/bb/config.json" view/battery_base.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/battery_base.html ;;
 piframe)
   for c in base window_a window_b top_bars pins pi; do one pf_$c -D "part=\"$c\"" scad/pi_frame.scad & done; wait
   python3 tools/mockup_html.py view/pi_frame.html "Frame round a Raspberry Pi (first draft)" \
@@ -174,6 +184,19 @@ hwline)
   sed "s|@STL@|$T/hw|" tools/viewer3d/hwline_case.json > "$T/hw/config.json"
   uv run -q --with numpy python tools/viewer3d/pack.py "$T/hw/config.json" view/hwline_case.html
   [ $open_ = 1 ] && open -a "Google Chrome" view/hwline_case.html ;;
+cutecageone)
+  mkdir -p "$T/cc1"
+  for c in cage screws; do $S -o "$T/cc1/$c.stl" -D "part=\"$c\"" scad/cute_cage_one.scad 2>&1 | grep -iE '^error|warning:' || true & done
+  for c in caster robot; do $S -o "$T/cc1/$c.stl" -D "part=\"$c\"" scad/cute_cage.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/cc1|" tools/viewer3d/cute_cage_one.json > "$T/cc1/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/cc1/config.json" view/cute_cage_one.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/cute_cage_one.html ;;
+cutebotstand)
+  mkdir -p "$T/cps"
+  for c in stand robot plug; do $S -o "$T/cps/$c.stl" -D "part=\"$c\"" scad/cutebot_pro_stand.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/cps|" tools/viewer3d/cutebot_pro_stand.json > "$T/cps/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/cps/config.json" view/cutebot_pro_stand.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/cutebot_pro_stand.html ;;
 huskylens)
   mkdir -p "$T/hl"
   for c in case board parts screws; do $S -o "$T/hl/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/huskylens_case.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait

@@ -1,0 +1,18 @@
+{
+  "title": "Cutebot Pro stand (second draft)",
+  "sub": "A bench stand under the lower deck, between the wheels. It lifts the robot 3 mm so the wheels and caster roller spin free. Pads touch bare board only, and a lip across the nose and round each rear corner locates the deck. The rear centre stays open for the micro-USB charging plug.",
+  "stl_dir": "@STL@",
+  "size_of": ["stand"],
+  "size_note": "stand outside (across × front to back × tall)",
+  "axes": [["x", "across the robot; +x is its right"], ["y", "forward; the caster end is +y"], ["z", "up from the table; the pads' tops (the deck's underside) at 21.5"]],
+  "ends": ["Left", "Right"],
+  "groups": [
+    {"name": "Print", "items": [
+      {"id": "stand", "label": "Stand", "note": "One print, base down, no supports. Pads at 21.5; lips 6 above that (4.4 over the deck's top face); the nose lip across |x| < 28 only, 2.4 thick, 0.5 off the deck edge, with a 1 mm lead-in", "meshes": [["stand", "#f29a00"]]}
+    ]},
+    {"name": "Not printed", "items": [
+      {"id": "robot", "label": "Cutebot Pro", "note": "Our model (cutebots/cutebot_pro.scad), lifted 3 mm", "mode": "ghost", "move": 1, "meshes": [["robot", "#d8d8d8"]]},
+      {"id": "plug", "label": "Charging plug room", "note": "Micro-USB plug and cable, 11 × 8, out behind the rear edge: kept clear", "mode": "ghost", "meshes": [["plug", "#3cb371"]]}
+    ]}
+  ]
+}

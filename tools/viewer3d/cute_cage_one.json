@@ -1,0 +1,19 @@
+{
+  "title": "Cute Cage, one print (draft)",
+  "sub": "The Cute Cage joined into a single body, printed upside down. Six M3 screws: two through the arches into the lower deck's side bosses, four through the cargo plate into the upper deck.",
+  "stl_dir": "@STL@",
+  "size_of": ["cage"],
+  "size_note": "cage outside (across × front to back × tall)",
+  "axes": [["x", "across the robot; +x is its right"], ["y", "forward; the caster is at +y"], ["z", "up from the ground"]],
+  "ends": ["Left", "Right"],
+  "groups": [
+    {"name": "Print", "items": [
+      {"id": "cage", "label": "Cage", "note": "One body: CB front and front bar joined at the front, side frames, a 5 × 9 plank on each side, the cargo plate and risers", "meshes": [["cage", "#8e6bd6"]]}
+    ]},
+    {"name": "Not printed", "items": [
+      {"id": "screws", "label": "M3 screws", "note": "6: 2 × M3 × 6 at the front (±32, 64), 4 × M3 × 10 at (±16, ±24)", "move": 1, "meshes": [["screws", "#99aaaa"]]},
+      {"id": "caster", "label": "EV3 ball caster", "note": "LEGO part; model by SquareD, CC BY-SA", "move": -1, "meshes": [["caster", "#7d858d"]]},
+      {"id": "robot", "label": "Cutebot Pro", "note": "A simple stand-in from our scan, not the real shape", "mode": "ghost", "meshes": [["robot", "#d8d8d8"]]}
+    ]}
+  ]
+}

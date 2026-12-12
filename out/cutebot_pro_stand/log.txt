@@ -1,0 +1,4 @@
+[2026-12-12 06:56:40.281660] [0x00000001ef849300] [trace]   Initializing StaticPrintConfigs
+[2026-12-12 06:56:40.287094] [0x00000001ef849300] [warning] cli mode, Current BambuStudio Version 02.08.02.61
+[2026-12-12 06:56:40.299414] [0x00000001ef849300] [warning] no filament colors found in projects
+[2026-12-12 06:56:40.419473] [0x00000001ef849300] [warning] tree support default to organic support

@@ -25,6 +25,15 @@
 // way (the user: "except where you need to put pins to join the halves").
 // Two ribs along each side's inner face grip the battery.
 //
+// The base (2026-12-12, Eric): one half cut down to a single unit, the
+// battery taped or glued on top. 13 x 4 cells, one unit high: the battery's
+// full length (103 in 103.6, no ends hanging out) and just its width, a
+// vertical pin hole in every cell to pin or bolt it down. A lip stands up
+// along each long side, its inside the battery's own rounded section (r 2
+// edges, plus clearance), so the battery drops in and stays
+// put. The battery's bottom is a 27 face (Eric's calipers: 27 across, 25.2
+// high; the STL's 27.25 x 25.25 is a little over).
+//
 // Coordinates: x along (the cells at -40 ... 40), y across (+y half A), z up,
 // the frame's cell box on z = 0 ... 48, the battery centred in it.
 
@@ -64,6 +73,23 @@ joint_cells = [1, cells_x - 2];   // pins across the split, on the corner rows
 function up_cell(i) = i % 2 == 0;
 function joint(i) = len([for (j = joint_cells) if (j == i) j]) > 0;
 into = 0.5;                    // the field holes run on into the battery's space
+
+/* [Base] */
+base_batt_w = 27.0;            // the battery across its bottom face (measured)
+base_clear = 0.3;              // per side, battery to lip
+lip_h = 4;                     // the lips' height above the base's top
+lip_t = 2.0;                   // their thickness: inside 13.8, out to the base's side (15.8)
+base_r = batt_r + base_clear;  // 2.3: the lips' inside radius at the floor, the battery's edge (r 2, the STL's section: 1.95) plus clearance
+base_top = unit - pd_edge;     // 7.8: the base's top face, the battery's bottom
+base_cells = [13, 4];          // along, across
+base_len = base_cells[0] * unit - 2 * pd_edge;     // 103.6
+base_half_w = base_cells[1] * unit / 2 - pd_edge;  // 15.8
+base_cell_x = [for (i = [0 : base_cells[0] - 1]) (i - (base_cells[0] - 1) / 2) * unit];   // -48 ... 48
+base_cell_y = [for (j = [0 : base_cells[1] - 1]) (j - (base_cells[1] - 1) / 2) * unit];   // -12 ... 12
+lip_in = base_batt_w / 2 + base_clear;   // 13.8
+assert(base_len >= batt[0], "the base runs the battery's full length");
+assert(abs(lip_in + lip_t - base_half_w) < 0.01, "lips flush with the base's sides");
+assert(lip_h > base_r, "the lips stand past the battery's rounded edge onto its flat side");
 
 /* [Ribs] */
 rib_z = [16, 32];              // between the side holes
@@ -121,6 +147,29 @@ module half(s) difference() {
     }
 }
 
+// ---- the base ----
+// The lips' section, across and up: the base's width, lip_h high, less the
+// battery's own section (27 wide, edges rounded r 2) plus clearance, so the
+// inside follows the battery: flat floor, r 2.3 into each lip, straight up.
+module lips_profile() difference() {
+    translate([-base_half_w, base_top - 0.01]) square([2 * base_half_w, lip_h + 0.01]);
+    translate([0, base_top + 50]) offset(r = base_r) square([2 * (lip_in - base_r), 100 - 2 * base_r], center = true);
+}
+
+// One unit high, pin holes straight down through every cell, counterbored
+// on the bottom face only: the top is under the battery (Eric, 2026-12-12).
+// At y = +-12 the bore runs on up through the lips' rounded corners (a
+// groove in each, under the battery).
+module base() difference() {
+    union() {
+        translate([-base_len / 2, -base_half_w, pd_edge]) cube([base_len, 2 * base_half_w, base_top - pd_edge]);
+        rotate([90, 0, 90]) linear_extrude(base_len, center = true) lips_profile();
+    }
+    for (x = base_cell_x, y = base_cell_y)
+        translate([x, y, pd_edge]) pd_blind_pin_hole(base_top - pd_edge + lip_h + 1);
+}
+module base_battery() translate([0, 0, base_top - zc + batt[2] / 2]) battery();
+
 // A 2L friction pin (16 long) centred on a mating plane at the origin, along +z.
 module pin_2l() color("dimgray") {
     translate([0, 0, -8]) cylinder(d = 4.8, h = 16);
@@ -137,6 +186,10 @@ module print_half(k = 0) translate([0, k * (height + 6), half_w]) rotate([-90, 0
 
 if (part == "print") print_half();
 else if (part == "print_x2") { print_half(0); print_half(1); }
+else if (part == "base") base();
+else if (part == "base_battery") base_battery();
+else if (part == "base_assembly") { base_battery(); color("#f29a00") base(); }
+else if (part == "print_base") translate([0, 0, -pd_edge]) base();
 else if (part == "assembly") { battery(); color("#f29a00") half(1); color("#4169e1") half(-1); pins(); }
 else if (part == "half_a") half(1);
 else if (part == "half_b") half(-1);

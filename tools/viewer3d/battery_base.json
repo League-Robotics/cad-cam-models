@@ -1,0 +1,17 @@
+{
+  "title": "USB battery base (draft)",
+  "sub": "13 × 4 units, one unit high: the battery's full length and just its width. A pin hole down through every cell, to pin or bolt it down. A lip each side, shaped to the battery's rounded edges (r 2, here 2.3 inside), locates it (27 across its bottom); tape or glue it in.",
+  "stl_dir": "@STL@",
+  "size_of": ["base"],
+  "size_note": "base outside (along × across × tall, lips included)",
+  "axes": [["x", "along the battery"], ["y", "across; the lips at ±13.8 inside, flush with the sides at ±15.8"], ["z", "up; the base's top (the battery's bottom) at 7.8"]],
+  "ends": ["−x end", "+x end"],
+  "groups": [
+    {"name": "Print", "items": [
+      {"id": "base", "label": "Base", "note": "103.6 × 31.6 × 7.6, lips 4 high and 2 thick, r 2.3 inside at the floor; prints flat, lips up", "meshes": [["base", "#f29a00"]]}
+    ]},
+    {"name": "Not printed", "items": [
+      {"id": "battery", "label": "USB battery", "note": "103 long, 27 × 25.2; the base is 0.3 longer at each end", "mode": "ghost", "move": 1, "meshes": [["battery", "#eeeeee"]]}
+    ]}
+  ]
+}
