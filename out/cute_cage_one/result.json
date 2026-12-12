@@ -1,0 +1,67 @@
+{
+    "error_string": "Success.",
+    "export_time": 1071,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 67,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 189.38958740234375,
+                "Bridge": 649.1000366210938,
+                "Custom": 368.6492004394531,
+                "Flush": 25.0,
+                "Gap infill": 542.7583618164063,
+                "Inner wall": 2079.244384765625,
+                "Internal solid infill": 2690.916748046875,
+                "Outer wall": 2768.190673828125,
+                "Overhang wall": 78.41704559326172,
+                "Sparse infill": 855.22900390625,
+                "Support": 829.6194458007813,
+                "Support interface": 46.64124298095703,
+                "Top surface": 529.906982421875,
+                "Travel": 3532.490966796875,
+                "Undefined": 3515.56201171875
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFL99",
+                    "id": 1,
+                    "main_used_g": 61.752986907958984,
+                    "total_used_g": 61.752986907958984
+                }
+            ],
+            "generate_support_material_time": 1089,
+            "id": 1,
+            "infill_time": 1580,
+            "layer_filament_change": 0,
+            "main_predication": 14769.6240234375,
+            "make_perimeters_time": 367,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 95.80000305175781,
+                        "height": 39.599998474121094,
+                        "width": 103.5999984741211,
+                        "x": 76.19998931884766,
+                        "y": 80.0999984741211,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "cute_cage_one.stl",
+                    "triangle_count": 98864
+                }
+            ],
+            "sliced_time": 4345,
+            "sliced_time_with_cache": 1194,
+            "total_predication": 15171.3447265625,
+            "triangle_count": 98864,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 15.0,
+    "wall_loops": 2
+}

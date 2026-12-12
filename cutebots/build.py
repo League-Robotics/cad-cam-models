@@ -116,26 +116,42 @@ def build(robot):
     for part in cols:
         run([OPENSCAD, "-o", stl_dir / f"{part}.stl", "--export-format", "binstl", "--backend", "Manifold",
              *defs, "-D", f'part="{part}"', "-D", "$fn=48", HERE / R["scad"]])
+    # add-ons from other files, in the robot's frame: (name, scad, part, colour)
+    for name, scad, part, colour in R.get("extras", []):
+        run([OPENSCAD, "-o", stl_dir / f"{name}.stl", "--export-format", "binstl", "--backend", "Manifold",
+             "-D", f'part="{part}"', "-D", "$fn=48", ROOT / scad])
+        cols[name] = colour
     scan_stl(R["scan"], stl_dir / "scan.stl")
     (HERE / "img").mkdir(exist_ok=True)
-    run([OPENSCAD, "-o", HERE / "img" / f"{robot}.png", *defs, "--imgsize=1200,900",
-         "--camera=0,25,30,58,0,200,0", "--viewall", "--autocenter", "--colorscheme=Tomorrow", HERE / R["scad"]])
+    if "extras" in R:       # the picture from the STLs, add-ons included
+        shown = [p for _, items in R["groups"].items() for it in items for p in ([it[0]] if isinstance(it[0], str) else it[0])
+                 if not (len(it) > 4 and it[4] == "off")]
+        with tempfile.NamedTemporaryFile("w", suffix=".scad", delete=False) as f:
+            for p in shown:
+                f.write(f'color("{cols[p]}") import("{stl_dir / (p + ".stl")}");\n')
+        run([OPENSCAD, "-o", HERE / "img" / f"{robot}.png", "--imgsize=1200,900", "--camera=0,25,30,58,0,200,0",
+             "--viewall", "--autocenter", "--colorscheme=Tomorrow", f.name])
+    else:
+        run([OPENSCAD, "-o", HERE / "img" / f"{robot}.png", *defs, "--imgsize=1200,900",
+             "--camera=0,25,30,58,0,200,0", "--viewall", "--autocenter", "--colorscheme=Tomorrow", HERE / R["scad"]])
 
     groups = []
     for g, items in R["groups"].items():
         its = []
-        for parts, label, note, move in items:
+        for parts, label, note, move, *mode in items:
             parts = [parts] if isinstance(parts, str) else parts
             it = {"id": parts[0], "label": label, "note": note, "meshes": [[p, cols[p]] for p in parts]}
             if move:
                 it["move"] = move
+            if mode:
+                it["mode"] = mode[0]
             its.append(it)
         groups.append({"name": g, "items": its})
     groups.append({"name": "Check", "items": [{"id": "scan", "label": "Scan surface", "mode": "off",
                                                "note": "The Carvera scan of 2026-11-05, top surface only",
                                                "meshes": [["scan", "#ff7a00"]]}]})
     cfg = {"title": R["name"], "sub": R["status"], "stl_dir": str(stl_dir),
-           "size_of": list(cols), "size_note": "Overall, wheels and micro:bit included",
+           "size_of": [c for c in cols if c not in R.get("not_size", [])], "size_note": "Overall, wheels and micro:bit included",
            "axes": [["x", "across; +x the robot's right"], ["y", "along; +y forward, the micro:bit end"],
                     ["z", "up; 0 the ground, the origin under the axle"]],
            "ends": ["Left", "Right"], "groups": groups}
@@ -144,6 +160,18 @@ def build(robot):
         json.dump(cfg, f)
     run(["uv", "run", "--with", "numpy", "python", PACK, f.name, HERE / "view" / f"{robot}.html"])
     print(robot, "->", HERE / "view" / f"{robot}.html")
+
+
+# The Cutebot Pro with the one-print Cute Cage (scad/cute_cage_one.scad) on it
+ROBOTS["pro_cage"] = dict(ROBOTS["pro"], name="Cutebot Pro with the Cute Cage (one print)",
+    status="DRAFT for review: the Cute Cage as one print, with Eric's CB front, cargo base and cargo riser; on the Cutebot Pro model",
+    extras=[("cage", "scad/cute_cage_one.scad", "cage", "#8e6bd6"), ("cage_screws", "scad/cute_cage_one.scad", "screws", "#c0c4cc")],
+    groups={"Cute Cage": [("cage", "Cage", "One print, printed upside down; 6 M3 screws", 1),
+                          ("cage_screws", "Screws", "M3: two x 6 into the lower deck's front inserts, four x 10 through the screw plates into the upper deck", 1)],
+            **{g: [it for it in items if it[1] != "Hardware" or g != "Upper deck"] + (
+                [(["plating", "press_nuts"], "Hardware", "Pin-hole plating, press nuts", 1),
+                 ("upper_screws", "Robot's top screws", "The four at (±16, ±24) come out: the cage's screws replace them", 1, "off")]
+                if g == "Upper deck" else []) for g, items in ROBOTS["pro"]["groups"].items()}})
 
 
 if __name__ == "__main__":
