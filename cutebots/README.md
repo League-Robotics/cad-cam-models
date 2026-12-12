@@ -91,6 +91,7 @@ deck's thickness, the wheel width and the screw size.
 
     uv run cutebots/scan_extract.py     # the Cutebot's outlines (and the Pro's first draft), from the scan
     uv run cutebots/build.py [pro] [cutebot]
+    uv run cutebots/assemble.py [pro] [cutebot]   # one-file models: model/<robot>.3mf, .glb, .stl
 
 `build.py` writes `stl/<robot>/<part>.stl`, `img/<robot>.png` and `view/<robot>.html`;
 parts and colours come from the .scad's `show()` lines.
