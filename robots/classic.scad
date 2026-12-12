@@ -9,8 +9,8 @@
 // sits over the wheels, its back end just over the hole's front edge (the
 // user, 2026-12-11: the brick's weight belongs over the wheels), its micro:bit
 // end forward and its J sockets out the left side. The reflectance sensor stands on the bottom plate's front
-// edge, back side up, its sensors just ahead of the plates. In front of them a
-// printed bar on long pins in the bottom plate's front-edge holes carries
+// edge, back side up, its sensors just ahead of the plates. In front of them the
+// printed caster drop plate on long pins in the bottom plate's front-edge holes carries
 // the EV3 ball caster (photos Classic-20261211-1717*, 2026-12-11). Two round 3L connectors hold the plates apart at the back corners.
 //
 // Robot coordinates: robots/lib.scad. show: "all" or one component.
@@ -37,16 +37,14 @@ brick_at = [0, row_y(brick_row) + 32];      // the brick's centre: its x = -32 h
 rs_z = bottom_face + 4.2 + 1.6;
 
 /* [Caster bar] */
-// lib.scad's caster_bar, as in the photos Classic-20261211-171717 (from below)
-// and -171728 (side): it stands bar_gap ahead of the bottom plate's front
-// face on two long orange pins in the plate's front-edge holes (x = +-16,
-// z 4), the sensor's cans in the gap behind it, the bar level with the
-// plate. The caster's pins go into its front face at the same height (z 4),
-// so its top is about level with the plate's top and, with the robot level,
-// the ball is 4.4 above the ground: the robot tips forward onto it.
+// The caster drop plate (scad/caster_drop_plate.scad, Eric 2026-12-11), as in
+// the photos Classic-20261211-171717 (from below) and -171728 (side): it
+// stands bar_gap ahead of the bottom plate's front face on two long orange
+// pins from its end holes into the plate's front-edge holes (x = +-16, z 4),
+// the sensor's cans in the gap behind it. Its middle holes, 3.5 lower (z 0.5),
+// take the caster's pins, so the ball is 0.85 above the ground with the robot level.
 bar_plate_x = [-16, 16];
-bar_gap = 14;                       // plate face to the bar (photo: 13-14); the cans end 13.6 ahead
-bar_caster_top = u / 2 + caster_pin_down;   // 7.75: the caster's pins at z 4
+bar_gap = 14;                       // plate face to the drop plate (photo: 13-14); the cans end 13.6 ahead
 
 // ---- the robot ----
 if (shown("bottom_plate")) bottom_plate(bottom_hole);
@@ -55,9 +53,9 @@ for (c = ["body", "output", "socket"]) if (shown(str("motor_", c))) motors(axle_
 for (c = ["hub", "rim", "tyre", "pins"]) if (shown(str("wheel_", c))) wheels(axle_y, [c]);
 for (b = BRICK) if (shown(str("brick_", b[0]))) at_brick(brick_at, 90) brick([b[0]]);
 for (c = ["pcb", "brackets", "back_parts", "sensors"]) if (shown(str("rs_", c))) translate([0, row_y(sensor_row), rs_z]) reflectance([c]);
-if (shown("caster_bar")) caster_bar(0, -1, bar_plate_x, bar_gap, bar_caster_top);
+if (shown("caster_bar")) drop_plate_bar(0, bar_gap);
 if (shown("bar_pins")) caster_bar_pins(0, -1, bar_plate_x, bar_gap);
-if (shown("caster")) caster_on_bar(0, -1, bar_gap, bar_caster_top);
+if (shown("caster")) caster_on_bar(0, -1, bar_gap, drop_caster_top);
 if (shown("spacers")) for (p = spacers) spacer(p[0], p[1]);
 
 echo(str("classic: axle y ", axle_y, ", floor z ", floor_z, ", brick y ", brick_at[1] - 40, "..", brick_at[1] + 40,

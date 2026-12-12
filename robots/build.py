@@ -56,8 +56,8 @@ ROBOTS = [
             ("Front", [("rs_pcb", "#00bfff", "Reflectance sensor", "Back up on the bottom plate, out ahead"),
                        ("rs_brackets", "#f2f2ee", "Sensor brackets", ""), ("rs_back_parts", "#4169e1", "Sensor socket", ""),
                        ("rs_sensors", "#222222", "Sensor cans", ""),
-                       ("caster_bar", YELLOW, "Caster bar", "Printed: on long pins in the plate's front-edge holes, ahead of the sensor"),
-                       ("bar_pins", "#ff8a1c", "Bar pins", "Long orange pins: the bar 14 ahead of the plate"), ("caster", "#5a5f66", "Ball caster", "EV3")]),
+                       ("caster_bar", YELLOW, "Caster drop plate", "Printed (3d.busboom.org/caster-drop-plate): on long pins in the plate's front-edge holes, ahead of the sensor"),
+                       ("bar_pins", "#ff8a1c", "Bar pins", "Long orange pins: the drop plate 14 ahead of the plate"), ("caster", "#5a5f66", "Ball caster", "EV3")]),
         ],
     },
     {
