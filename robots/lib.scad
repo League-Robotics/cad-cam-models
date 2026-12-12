@@ -19,6 +19,7 @@
 include <../scad/lego.scad>
 use <../scad/robot_plate.scad>
 use <../gripper/lib/caster_post.scad>
+use <../scad/caster_drop_plate.scad>
 
 PARTS = "../nezha_parts/stl/";
 
@@ -166,24 +167,36 @@ module beam(n) difference() {
 // or back (dir = +1) face at y_face: pinned into the plate's edge holes
 // (x = plate_x, z 4) and taking the caster's two pins (x = +-8) lower down,
 // at the height that puts the ball on the ground.
+// gap: the bar stands this far off the face on long pins (0: against it);
+// top: the caster's beam top (default: the ball on the ground).
 bar_t = 7.8;
 caster_top = floor_z + caster_h;            // 3.4: the caster's beam top
 caster_pin_z = caster_top - caster_pin_down;
-module caster_bar(y_face, dir, plate_x) {
+module caster_bar(y_face, dir, plate_x, gap = 0, top = caster_top) {
+    pin_z = top - caster_pin_down;
     w = max(plate_x) + 4;
-    y0 = dir < 0 ? y_face - bar_t : y_face;
+    y0 = dir < 0 ? y_face - gap - bar_t : y_face + gap;
     difference() {
-        translate([-w, y0, caster_pin_z - 4]) cube([2 * w, bar_t, bottom_face - caster_pin_z + 4]);
+        translate([-w, y0, pin_z - 4]) cube([2 * w, bar_t, max(bottom_face, pin_z + 4) - pin_z + 4]);
         for (x = plate_x) translate([x, y0 - 1, u / 2]) rotate([-90, 0, 0]) cylinder(d = 4.9, h = bar_t + 2);
-        for (x = [-8, 8]) translate([x, y0 - 1, caster_pin_z]) rotate([-90, 0, 0]) cylinder(d = 4.9, h = bar_t + 2);
+        for (x = [-8, 8]) translate([x, y0 - 1, pin_z]) rotate([-90, 0, 0]) cylinder(d = 4.9, h = bar_t + 2);
     }
 }
-// its two pins into the plate's edge holes
-module caster_bar_pins(y_face, dir, plate_x) for (x = plate_x)
-    translate([x, y_face + dir * bar_t, u / 2]) rotate([dir < 0 ? -90 : 90, 0, 0]) translate([0, 0, -0.8]) pin_2l_z();
+// its two pins into the plate's edge holes (a 2L pin; with a gap, a long pin
+// from 8 into the plate to the bar's outer face)
+module caster_bar_pins(y_face, dir, plate_x, gap = 0) for (x = plate_x)
+    if (gap == 0) translate([x, y_face + dir * bar_t, u / 2]) rotate([dir < 0 ? -90 : 90, 0, 0]) translate([0, 0, -0.8]) pin_2l_z();
+    else translate([x, y_face + dir * (gap + bar_t), u / 2]) rotate([dir < 0 ? -90 : 90, 0, 0]) cylinder(d = 4.8, h = 8 + gap + bar_t);
+// The caster drop plate (scad/caster_drop_plate.scad, 3d.busboom.org/caster-drop-plate)
+// in place of the bar: a 1 x 5 beam whose end holes (x = +-16) are pinned into
+// the plate's edge holes (z 4) and whose middle three, drop_plate_drop lower,
+// take the caster's pins. On the front face (y_face, dir = -1), gap ahead of it.
+drop_plate_drop = 3.5;
+drop_caster_top = u / 2 - drop_plate_drop + caster_pin_down;   // 4.25: the caster's beam top
+module drop_plate_bar(y_face, gap = 0) translate([-20, y_face - gap - u, u / 2 - (u / 2 + drop_plate_drop)]) plate();
 // the caster on the bar's outer face, its pins into the bar
-module caster_on_bar(y_face, dir) {
-    y = y_face + dir * bar_t;
-    if (dir < 0) translate([0, y, caster_top]) rotate([0, 0, 180]) caster();
-    else translate([0, y, caster_top]) caster();
+module caster_on_bar(y_face, dir, gap = 0, top = caster_top) {
+    y = y_face + dir * (gap + bar_t);
+    if (dir < 0) translate([0, y, top]) rotate([0, 0, 180]) caster();
+    else translate([0, y, top]) caster();
 }
