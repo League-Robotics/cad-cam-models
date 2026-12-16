@@ -28,6 +28,7 @@
 #   view/frame_9g.html           the 9 g gripper frame and its back-edge holes on a 19 x 11 plate (tools/viewer3d)
 #   view/pi_camera_case.html     vented Pi 4 / 5 case, the camera inside with its lens through the lid, and a 1/4-20 insert on its back; the two lids (tools/viewer3d)
 #   view/pi_camera_mount.html    3 x 3 LEGO base with weld posts, a Camera Module 3 on it facing up (tools/viewer3d)
+#   view/battery_holder_base.html  LEGO base under the 4 x 18650 holder, with the series wiring (tools/viewer3d)
 # Usage: bash tools/make_views.sh [view ...]   (default: all; add --open to open them)
 #
 # How it works: each assembly .scad has a `show` parameter ("all" or one
@@ -42,7 +43,7 @@ command -v openscad > /dev/null || S="/Applications/OpenSCAD.app/Contents/MacOS/
 one() { $S -o "$T/$1.stl" "${@:2}" 2>&1 | grep -iE '^error|warning:' || true; }
 open_=0; views=()
 for a in "$@"; do [ "$a" = --open ] && open_=1 || views+=("$a"); done
-[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder cutecageone batterybase cutebotstand frame9g picamera picameramount)
+[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder cutecageone batterybase cutebotstand frame9g picamera picameramount batteryholder)
 
 for v in "${views[@]}"; do case $v in
 nezha)
@@ -219,6 +220,12 @@ picameramount)
   sed "s|@STL@|$T/pcm|" tools/viewer3d/pi_camera_mount.json > "$T/pcm/config.json"
   uv run -q --with numpy python tools/viewer3d/pack.py "$T/pcm/config.json" view/pi_camera_mount.html
   [ $open_ = 1 ] && open -a "Google Chrome" view/pi_camera_mount.html ;;
+batteryholder)
+  mkdir -p "$T/bh"
+  for c in base holder tabs cells links lead_plus lead_minus tie rivets; do $S -o "$T/bh/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/battery_holder_base.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/bh|" tools/viewer3d/battery_holder_base.json > "$T/bh/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/bh/config.json" view/battery_holder_base.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/battery_holder_base.html ;;
 huskylens)
   mkdir -p "$T/hl"
   for c in case board parts screws; do $S -o "$T/hl/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/huskylens_case.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait

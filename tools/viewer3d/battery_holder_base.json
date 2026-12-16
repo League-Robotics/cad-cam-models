@@ -1,0 +1,26 @@
+{
+  "title": "LEGO base for the 4 × 18650 holder (mockup)",
+  "sub": "One print, flat, no supports. Eight posts hold the holder 4 up, the length of its tabs; its pins are melted over in the holder's holes; the series wires run in that gap, and the two leads are zip-tied in the extra row.",
+  "stl_dir": "@STL@",
+  "size_of": ["base"],
+  "size_note": "the print (across the batteries × along them × high)",
+  "axes": [["x", "across the batteries; 0 the middle of the holder"], ["y", "along the batteries; +y the holder's + end, the extra row at −y"], ["z", "up; 0 the underside (the bed)"]],
+  "ends": ["Left", "Right"],
+  "groups": [
+    {"name": "Print", "items": [
+      {"id": "base", "label": "Base", "note": "10 × 11 LEGO cells, one unit thick; eight rivet posts, ribs between the wires", "move": -1, "meshes": [["base", "#e8c547"]]},
+      {"id": "rivets", "label": "Rivets, melted", "note": "The posts' Ø3 pins, melted into the recesses round the holder's eight holes", "move": 1, "meshes": [["rivets", "#c8553d"]]}
+    ]},
+    {"name": "Wires (18 AWG silicone)", "items": [
+      {"id": "links", "label": "Series links", "note": "+1 to −2, +2 to −3, +3 to −4", "move": 0, "meshes": [["links", "#3f7fd0"]]},
+      {"id": "lead_plus", "label": "Pack + lead", "note": "From +4, down the right edge", "move": 0, "meshes": [["lead_plus", "#d0352b"]]},
+      {"id": "lead_minus", "label": "Pack − lead", "note": "From −1", "move": 0, "meshes": [["lead_minus", "#222222"]]},
+      {"id": "tie", "label": "Zip tie", "note": "Up to 3.6 wide, down through the plate and round both leads", "move": 0, "meshes": [["tie", "#f2f2ee"]]}
+    ]},
+    {"name": "Holder", "items": [
+      {"id": "holder", "label": "Holder", "note": "78.3 × 76.8 × 20.88, simplified", "move": 1, "meshes": [["holder", "#3a3d42"]]},
+      {"id": "tabs", "label": "Contacts and tabs", "note": "Tabs 4 long, rows 72.9 apart", "move": 1, "meshes": [["tabs", "#c9ced4"]]},
+      {"id": "cells", "label": "18650 cells", "note": "All the same way round", "move": 1, "meshes": [["cells", "#3c9d6b"]]}
+    ]}
+  ]
+}
