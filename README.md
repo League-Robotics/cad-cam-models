@@ -45,6 +45,7 @@ rebuilt with `uv run cutebots/build.py`.
 | `hwline_case/` | HWLine: the snap-in LEGO tray for the HiWonder 8-channel line follower (`scad/hwline_case.scad`, first draft 2026-12-08): one print, underside down, no supports; `views.png` is its four-view | `hwline_case` |
 | `technic_plate/` | A flat Technic plate, 19 x 3 cells, one unit thick (`scad/technic_plate.scad`, first draft 2026-12-13; two printed the same day, PLA, 0.20 mm, A1, no supports, both came out well): used like a VEX IQ plate, but on the LEGO grid. A pin hole through every cell; round the edge every other cell has a horizontal hole instead, as on the bought 11 x 19 plate. Prints flat, no supports, ~22 g; `views.png` and `detail.png` (`uv run tools/technic_plate_pics.py`). `-D cols=.. -D rows=..` for other sizes | `technic_plate_19x3` |
 | `pi_camera_case/` | (`scad/pi_camera_case.scad`, printed and assembled 2026-12-13, except `lid_small` and the enlarged insert holes, which are not printed yet): a thin side-vented case for a Raspberry Pi 4 or 5 with the camera inside, its lens through the lid, and a 1/4-20 heat-set insert on its back, for a camera positioning rig. Pi and camera go on melt-down plastic rivets; the lid has four M3 screws. All prints flat, no supports; `parts.png` is the labelled sheet (`uv run tools/pi_camera_case_pics.py`), `view/pi_camera_case.html` the viewer (`make_views.sh picamera`) | `case`; `lid_large` (38 mm boards with an M12 lens, holes 34 apart, 1.95 across) or `lid_small` (25 x 24 Pi camera modules); `mount`; `keys` (both) |
+| `pi_camera_mount/` | (`scad/pi_camera_mount.scad`, draft v3 2026-12-15, not printed): a base with 3 x 3 LEGO holes from below and a small margin, 26 x 26.8, covered on top, holding a 25 x 24 Camera Module 3 (Arducam 12 MP, IMX708) facing straight up, its lens over the middle hole, on four weld posts: 6 mm standoffs so the ribbon comes out underneath, Ø2 pins to melt down over the board, spaced as on Eric's old Tinkercad mount (20.9 x 12.55). The board's outline is from Raspberry Pi's drawing. One print, flat, no supports; `drawing.png` and `views.png` (`uv run tools/pi_camera_mount_pics.py`), viewer `view/pi_camera_mount.html` (`make_views.sh picameramount`) | `pi_camera_mount` |
 | `huskylens_case/` | The LEGO tray for the DFRobot HuskyLens (`scad/huskylens_case.scad`, first draft 2026-11-14): one print, back face down, no supports; `views.png` is its four-view | `huskylens_case` |
 
 Every STL is already in print orientation. The driven arm differs by motor
@@ -228,6 +229,14 @@ cavity (`view/plug_tail_section.png`); `bash tools/make_views.sh plugtail` build
 silk, fab, courtyard, Edge.Cuts) plus the isolation and outline cuts read back from the
 Carvera program. Refresh `pcb/plug-tail/exports/layers.json` with
 `scripts/dump_layers.py` on Buzzkill after the boards change.
+
+## Tinkercad designs: `tinkercad/`
+
+Eric's Tinkercad designs, exported as OBJ on 2026-12-15: one folder per
+Tinkercad collection, one per design in it, each with the export as it came
+(`tinker.obj` and its colours, `obj.mtl`). `tinkercad-collections.json` is the
+index, with each design's Tinkercad URL; designs marked `"downloaded": false`
+there (all 25 in the Misc collection) were not exported and have no folder.
 
 ## `archive/`
 

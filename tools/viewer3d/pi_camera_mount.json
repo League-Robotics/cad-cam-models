@@ -1,0 +1,21 @@
+{
+  "title": "Camera mount: 3 × 3 LEGO base, camera facing up (v3)",
+  "sub": "One print, flat, no supports. The board sits on four standoffs, 6 up, so the ribbon comes out underneath; the four pins are melted down over it.",
+  "stl_dir": "@STL@",
+  "size_of": ["mount"],
+  "size_note": "the print (across × along the ribbon × high, pins included)",
+  "axes": [["x", "across; 0 the middle hole and the lens"], ["y", "along the ribbon, which leaves toward −y"], ["z", "up; 0 the underside (the bed), the lens looks +z"]],
+  "ends": ["Left", "Right"],
+  "groups": [
+    {"name": "Print", "items": [
+      {"id": "mount", "label": "Mount", "note": "3 × 3 pin holes from below, covered on top; margin 1.2 at the sides, 3.2 at the back", "move": -1, "meshes": [["mount", "#e8c547"]]},
+      {"id": "melted", "label": "Pins melted down", "note": "About what the soldering iron leaves", "move": 1, "meshes": [["melted", "#c8553d"]]}
+    ]},
+    {"name": "Camera Module 3", "items": [
+      {"id": "board", "label": "Board", "note": "25 × 23.9 × 1.1, holes 21 × 12.4 apart", "move": 1, "meshes": [["board", "#27456e"]]},
+      {"id": "lens", "label": "Camera", "note": "Faces straight up, over the middle hole", "move": 1, "meshes": [["lens", "#3a3d42"]]},
+      {"id": "socket", "label": "Ribbon socket", "note": "2.75 under the board", "move": 1, "meshes": [["socket", "#f2f2ee"]]},
+      {"id": "ribbon", "label": "Ribbon", "note": "16 wide", "move": 1, "meshes": [["ribbon", "#b79a5a"]]}
+    ]}
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "source": "Tinkercad account of Eric Busboom, collections as of 2026-12-15",
+  "purpose": "Recreate the Tinkercad collections as folders on disk for the downloaded OBJ exports.",
+  "instructions": [
+    "Create one folder per collection using the 'folder' value, and move each downloaded file into the folder of the collection its design belongs to.",
+    "Each design was exported once from Tinkercad as OBJ on 2026-12-15 and saved by Chrome into its download folder, all in one flat folder.",
+    "The downloaded file names were not observed. They are expected to be derived from the design name, so match files to designs by name, ignoring case and punctuation. Names containing '/' or ':' will have been altered by the browser.",
+    "Designs with downloaded=false were not exported, so no file exists for them.",
+    "Every design belongs to exactly one collection.",
+    "If a file matches no design, or a downloaded design has no file, report it rather than guessing."
+  ],
+  "collections": [
+    {
+      "name": "Module Mounts",
+      "folder": "Module Mounts",
+      "tinkercad_collection_id": "5cGDSKaoprI",
+      "design_count": 47,
+      "designs": [
+        {
+          "name": "USB Battery Holder",
+          "id": "5zvfxCFokvS",
+          "url": "https://www.tinkercad.com/things/5zvfxCFokvS",
+          "downloaded": true
+        },
+        {
+          "name": "Reflectance Sensor",
+          "id": "eaTeeQiIq2r",
+          "url": "https://www.tinkercad.com/things/eaTeeQiIq2r",
+          "downloaded": true
+        },
+        {
+          "name": "Rasp Pi Zero Mount",
+          "id": "4xrqpRzIvwX",
+          "url": "https://www.tinkercad.com/things/4xrqpRzIvwX",
+          "downloaded": true
+        },
+        {
+          "name": "ESP32-C6 case",
+          "id": "5n2aC1S7h41",
+          "url": "https://www.tinkercad.com/things/5n2aC1S7h41",
+          "downloaded": true
+        },
+        {
+          "name": "Encoder Driver Mount",
+          "id": "igbfAn7k1LK",
+          "url": "https://www.tinkercad.com/things/igbfAn7k1LK",
+          "downloaded": true
+        },
+        {
+          "name": "Micro-switch",
+          "id": "62Z6OUtY8Ea",
+          "url": "https://www.tinkercad.com/things/62Z6OUtY8Ea",
+          "downloaded": true
+        },
+        {
+          "name": "25mm Motor Mount",
+          "id": "lAZCTubbyGz",
+          "url": "https://www.tinkercad.com/things/lAZCTubbyGz",
+          "downloaded": true
+        },
+        {
+          "name": "Blank Glue Mount",
+          "id": "6CIHLHXvPmo",
+          "url": "https://www.tinkercad.com/things/6CIHLHXvPmo",
+          "downloaded": true
+        },
+        {
+          "name": "Sparkfun OTOS Optical Flow Mount",
+          "id": "fpd0Q4KX86V",
+          "url": "https://www.tinkercad.com/things/fpd0Q4KX86V",
+          "downloaded": true
+        },
+        {
+          "name": "USB Frame",
+          "id": "jEwVFyNjGGl",
+          "url": "https://www.tinkercad.com/things/jEwVFyNjGGl",
+          "downloaded": true
+        },
+        {
+          "name": "Encoder Module Mount",
+          "id": "kFEF07Yp5DI",
+          "url": "https://www.tinkercad.com/things/kFEF07Yp5DI",
+          "downloaded": true
+        },
+        {
+          "name": "Laser Module Mount",
+          "id": "dJtB3d8da5L",
+          "url": "https://www.tinkercad.com/things/dJtB3d8da5L",
+          "downloaded": true
+        },
+        {
+          "name": "Keye Sensor Mounts",
+          "id": "e7pC1edjG1C",
+          "url": "https://www.tinkercad.com/things/e7pC1edjG1C",
+          "downloaded": true
+        },
+        {
+          "name": "Lego Base Holes",
+          "id": "aKDvcGWHiBg",
+          "url": "https://www.tinkercad.com/things/aKDvcGWHiBg",
+          "downloaded": true
+        },
+        {
+          "name": "Power Module / 18650 Battery Case",
+          "id": "fqBSe1eSHna",
+          "url": "https://www.tinkercad.com/things/fqBSe1eSHna",
+          "downloaded": true
+        },
+        {
+          "name": "CR123 Battery Holder",
+          "id": "20Zb4wYvA3Q",
+          "url": "https://www.tinkercad.com/things/20Zb4wYvA3Q",
+          "downloaded": true
+        },
+        {
+          "name": "IR Mounts",
+          "id": "fEh3b2eL6EV",
+          "url": "https://www.tinkercad.com/things/fEh3b2eL6EV",
+          "downloaded": true
+        },
+        {
+          "name": "Joystick Mount",
+          "id": "htrJgh8piJG",
+          "url": "https://www.tinkercad.com/things/htrJgh8piJG",
+          "downloaded": true
+        },
+        {
+          "name": "Trimpot Case",
+          "id": "bkcuT1KdiYn",
+          "url": "https://www.tinkercad.com/things/bkcuT1KdiYn",
+          "downloaded": true
+        },
+        {
+          "name": "Yahboom Encoder / Raspberry Pi",
+          "id": "b0XSN0QDu2q",
+          "url": "https://www.tinkercad.com/things/b0XSN0QDu2q",
+          "downloaded": true
+        },
+        {
+          "name": "Misc Mounts",
+          "id": "3KIxSHgjErP",
+          "url": "https://www.tinkercad.com/things/3KIxSHgjErP",
+          "downloaded": true
+        },
+        {
+          "name": "Ball Joint",
+          "id": "etIaQkjgW06",
+          "url": "https://www.tinkercad.com/things/etIaQkjgW06",
+          "downloaded": true
+        },
+        {
+          "name": "Raspi Pico Mount",
+          "id": "k87Aq73GTJe",
+          "url": "https://www.tinkercad.com/things/k87Aq73GTJe",
+          "downloaded": true
+        },
+        {
+          "name": "Neopixel Ring",
+          "id": "5TK5Vft3Z5T",
+          "url": "https://www.tinkercad.com/things/5TK5Vft3Z5T",
+          "downloaded": true
+        },
+        {
+          "name": "Breakout Mount",
+          "id": "ebujku0VROq",
+          "url": "https://www.tinkercad.com/things/ebujku0VROq",
+          "downloaded": true
+        },
+        {
+          "name": "Limit Switch",
+          "id": "fjrh0PUvxIB",
+          "url": "https://www.tinkercad.com/things/fjrh0PUvxIB",
+          "downloaded": true
+        },
+        {
+          "name": "EPLZON Proto Breadboard",
+          "id": "3Aw8kyThrBB",
+          "url": "https://www.tinkercad.com/things/3Aw8kyThrBB",
+          "downloaded": true
+        },
+        {
+          "name": "Sonar Case",
+          "id": "jRPR1lSY9hL",
+          "url": "https://www.tinkercad.com/things/jRPR1lSY9hL",
+          "downloaded": true
+        },
+        {
+          "name": "Proto Board 4x6",
+          "id": "6K2Yoa09D2U",
+          "url": "https://www.tinkercad.com/things/6K2Yoa09D2U",
+          "downloaded": true
+        },
+        {
+          "name": "Cable Staples",
+          "id": "1Wsksr2g6g8",
+          "url": "https://www.tinkercad.com/things/1Wsksr2g6g8",
+          "downloaded": true
+        },
+        {
+          "name": "Sharp Distance",
+          "id": "fyG7BaOljGD",
+          "url": "https://www.tinkercad.com/things/fyG7BaOljGD",
+          "downloaded": true
+        },
+        {
+          "name": "Encoder Mount",
+          "id": "3KqNoSbAAEf",
+          "url": "https://www.tinkercad.com/things/3KqNoSbAAEf",
+          "downloaded": true
+        },
+        {
+          "name": "Vert Breakout Mount",
+          "id": "4JrjuVwcKtO",
+          "url": "https://www.tinkercad.com/things/4JrjuVwcKtO",
+          "downloaded": true
+        },
+        {
+          "name": "Mount Color Sensor FCS34725",
+          "id": "7ljb0vyfHWg",
+          "url": "https://www.tinkercad.com/things/7ljb0vyfHWg",
+          "downloaded": true
+        },
+        {
+          "name": "Arduino Uno",
+          "id": "3l0DAUkiCGU",
+          "url": "https://www.tinkercad.com/things/3l0DAUkiCGU",
+          "downloaded": true
+        },
+        {
+          "name": "breadboard holder",
+          "id": "0fMwPNjhWWE",
+          "url": "https://www.tinkercad.com/things/0fMwPNjhWWE",
+          "downloaded": true
+        },
+        {
+          "name": "Battery Clamp",
+          "id": "ejR4MnHFtCm",
+          "url": "https://www.tinkercad.com/things/ejR4MnHFtCm",
+          "downloaded": true
+        },
+        {
+          "name": "Motor:bit mount",
+          "id": "32DqgIpaUST",
+          "url": "https://www.tinkercad.com/things/32DqgIpaUST",
+          "downloaded": true
+        },
+        {
+          "name": "H Bridge 1508 Mount",
+          "id": "6w5wFcCTtyQ",
+          "url": "https://www.tinkercad.com/things/6w5wFcCTtyQ",
+          "downloaded": true
+        },
+        {
+          "name": "Stepper Driver Board",
+          "id": "2z5ihoM0jqb",
+          "url": "https://www.tinkercad.com/things/2z5ihoM0jqb",
+          "downloaded": true
+        },
+        {
+          "name": "HW-95 H Bridge Mount",
+          "id": "0Lb92Bab4l4",
+          "url": "https://www.tinkercad.com/things/0Lb92Bab4l4",
+          "downloaded": true
+        },
+        {
+          "name": "PCA9685 mount",
+          "id": "07tuUZ3YLI1",
+          "url": "https://www.tinkercad.com/things/07tuUZ3YLI1",
+          "downloaded": true
+        },
+        {
+          "name": "Small Signal Amp Mount",
+          "id": "38uGBX58WnW",
+          "url": "https://www.tinkercad.com/things/38uGBX58WnW",
+          "downloaded": true
+        },
+        {
+          "name": "Lego-Robotlink adapter",
+          "id": "e0DMIYFETip",
+          "url": "https://www.tinkercad.com/things/e0DMIYFETip",
+          "downloaded": true
+        },
+        {
+          "name": "Mounting Pins",
+          "id": "0lwRfOILeV7",
+          "url": "https://www.tinkercad.com/things/0lwRfOILeV7",
+          "downloaded": true
+        },
+        {
+          "name": "Battery Case Clip",
+          "id": "dKbiVOCgQN9",
+          "url": "https://www.tinkercad.com/things/dKbiVOCgQN9",
+          "downloaded": true
+        },
+        {
+          "name": "LED Holder",
+          "id": "4Ef9IB9OAKn",
+          "url": "https://www.tinkercad.com/things/4Ef9IB9OAKn",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Grippers & Game Pieces",
+      "folder": "Grippers and Game Pieces",
+      "tinkercad_collection_id": "8omyhA7hSal",
+      "design_count": 5,
+      "designs": [
+        {
+          "name": "Can Tag Hat",
+          "id": "2alSACfXIgX",
+          "url": "https://www.tinkercad.com/things/2alSACfXIgX",
+          "downloaded": true
+        },
+        {
+          "name": "Hat Nameplate",
+          "id": "hAKfn4y91bd",
+          "url": "https://www.tinkercad.com/things/hAKfn4y91bd",
+          "downloaded": true
+        },
+        {
+          "name": "Servo Gripper",
+          "id": "jRnJfodPWnw",
+          "url": "https://www.tinkercad.com/things/jRnJfodPWnw",
+          "downloaded": true
+        },
+        {
+          "name": "Playfield Prop Hooks",
+          "id": "94aWZAkQbxW",
+          "url": "https://www.tinkercad.com/things/94aWZAkQbxW",
+          "downloaded": true
+        },
+        {
+          "name": "Baby Hammer Of Doom",
+          "id": "4r9vAfe7RKO",
+          "url": "https://www.tinkercad.com/things/4r9vAfe7RKO",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "FTC",
+      "folder": "FTC",
+      "tinkercad_collection_id": "8ZbvaE8ibt7",
+      "design_count": 2,
+      "designs": [
+        {
+          "name": "FTC X Drive Stand",
+          "id": "6WKM5II2jvp",
+          "url": "https://www.tinkercad.com/things/6WKM5II2jvp",
+          "downloaded": true
+        },
+        {
+          "name": "FTC Battery Corral",
+          "id": "54ppI1WqNP0",
+          "url": "https://www.tinkercad.com/things/54ppI1WqNP0",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Motors & Servos",
+      "folder": "Motors and Servos",
+      "tinkercad_collection_id": "80gxlRiwWbn",
+      "design_count": 10,
+      "designs": [
+        {
+          "name": "520 Motors Mount",
+          "id": "g2saOk4m5F2",
+          "url": "https://www.tinkercad.com/things/g2saOk4m5F2",
+          "downloaded": true
+        },
+        {
+          "name": "Waveshare Servo Mount",
+          "id": "6uJiakbGSt9",
+          "url": "https://www.tinkercad.com/things/6uJiakbGSt9",
+          "downloaded": true
+        },
+        {
+          "name": "Motors Clinic",
+          "id": "59V3PHDQ2rY",
+          "url": "https://www.tinkercad.com/things/59V3PHDQ2rY",
+          "downloaded": true
+        },
+        {
+          "name": "Small Motor Bracket",
+          "id": "j4thrq2UfBW",
+          "url": "https://www.tinkercad.com/things/j4thrq2UfBW",
+          "downloaded": true
+        },
+        {
+          "name": "9g Servo and Bracket V2",
+          "id": "4oAuJVtPMn3",
+          "url": "https://www.tinkercad.com/things/4oAuJVtPMn3",
+          "downloaded": true
+        },
+        {
+          "name": "Stepper 28BYJ-48",
+          "id": "hhKjZN5c65P",
+          "url": "https://www.tinkercad.com/things/hhKjZN5c65P",
+          "downloaded": true
+        },
+        {
+          "name": "16mm Motor Bracket",
+          "id": "5L3vyRN8Dgt",
+          "url": "https://www.tinkercad.com/things/5L3vyRN8Dgt",
+          "downloaded": true
+        },
+        {
+          "name": "9g Servo and Bracket V1",
+          "id": "5eIboz6Hvtf",
+          "url": "https://www.tinkercad.com/things/5eIboz6Hvtf",
+          "downloaded": true
+        },
+        {
+          "name": "9g Servo Standard Servo",
+          "id": "l8ENTn2B9BA",
+          "url": "https://www.tinkercad.com/things/l8ENTn2B9BA",
+          "downloaded": true
+        },
+        {
+          "name": "Neat Jaagub-Krunk",
+          "id": "hVKi9oibXRX",
+          "url": "https://www.tinkercad.com/things/hVKi9oibXRX",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Micro:bit",
+      "folder": "Microbit",
+      "tinkercad_collection_id": "5nvkHfZ2a16",
+      "design_count": 5,
+      "designs": [
+        {
+          "name": "Microbit lego stand",
+          "id": "fKuFbVntPHL",
+          "url": "https://www.tinkercad.com/things/fKuFbVntPHL",
+          "downloaded": true
+        },
+        {
+          "name": "Microbit",
+          "id": "9Szw0gM5sw8",
+          "url": "https://www.tinkercad.com/things/9Szw0gM5sw8",
+          "downloaded": true
+        },
+        {
+          "name": "Microbit Case",
+          "id": "iOn8wx6BAqg",
+          "url": "https://www.tinkercad.com/things/iOn8wx6BAqg",
+          "downloaded": true
+        },
+        {
+          "name": "Microbit Case Insert",
+          "id": "3F6Wb6OzWgx",
+          "url": "https://www.tinkercad.com/things/3F6Wb6OzWgx",
+          "downloaded": true
+        },
+        {
+          "name": "Microbit Model",
+          "id": "azguRNROPr1",
+          "url": "https://www.tinkercad.com/things/azguRNROPr1",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Wheels & Drive",
+      "folder": "Wheels and Drive",
+      "tinkercad_collection_id": "4YEqG3P1f5d",
+      "design_count": 6,
+      "designs": [
+        {
+          "name": "80mm Wheel Hub",
+          "id": "3ADznYc3g3w",
+          "url": "https://www.tinkercad.com/things/3ADznYc3g3w",
+          "downloaded": true
+        },
+        {
+          "name": "TT Motors & Wheels",
+          "id": "djfnmuucUGl",
+          "url": "https://www.tinkercad.com/things/djfnmuucUGl",
+          "downloaded": true
+        },
+        {
+          "name": "Caster Suspension",
+          "id": "a71k25u2oJX",
+          "url": "https://www.tinkercad.com/things/a71k25u2oJX",
+          "downloaded": true
+        },
+        {
+          "name": "mecanum wheel hub",
+          "id": "641QedjcC5n",
+          "url": "https://www.tinkercad.com/things/641QedjcC5n",
+          "downloaded": true
+        },
+        {
+          "name": "Romi Deck",
+          "id": "kNO7kFZ4egL",
+          "url": "https://www.tinkercad.com/things/kNO7kFZ4egL",
+          "downloaded": true
+        },
+        {
+          "name": "4mm shaft lego adapter",
+          "id": "9YrmhVFCA3u",
+          "url": "https://www.tinkercad.com/things/9YrmhVFCA3u",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Cameras",
+      "folder": "Cameras",
+      "tinkercad_collection_id": "7yfZtQGsp3G",
+      "design_count": 3,
+      "designs": [
+        {
+          "name": "RaspiCam 34mm",
+          "id": "67N90U6WQZF",
+          "url": "https://www.tinkercad.com/things/67N90U6WQZF",
+          "downloaded": true
+        },
+        {
+          "name": "Arducam Mount 28mm",
+          "id": "8wtWUg4uyiz",
+          "url": "https://www.tinkercad.com/things/8wtWUg4uyiz",
+          "downloaded": true
+        },
+        {
+          "name": "Raspi Camera",
+          "id": "fzU2dovMkVv",
+          "url": "https://www.tinkercad.com/things/fzU2dovMkVv",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Nezha",
+      "folder": "Nezha",
+      "tinkercad_collection_id": "iZoqj89Tnap",
+      "design_count": 3,
+      "designs": [
+        {
+          "name": "Nezha Gripper",
+          "id": "gRVGocTPzt9",
+          "url": "https://www.tinkercad.com/things/gRVGocTPzt9",
+          "downloaded": true
+        },
+        {
+          "name": "Nezha motor",
+          "id": "2rBsX3nIvo5",
+          "url": "https://www.tinkercad.com/things/2rBsX3nIvo5",
+          "downloaded": true
+        },
+        {
+          "name": "Nezha Robot Mounts",
+          "id": "6ioeYcuTiIc",
+          "url": "https://www.tinkercad.com/things/6ioeYcuTiIc",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Cutebot Robots",
+      "folder": "Cutebot Robots",
+      "tinkercad_collection_id": "2YzSlrrpD9m",
+      "design_count": 2,
+      "designs": [
+        {
+          "name": "Servo Flip Arms",
+          "id": "gdvfcozfX9L",
+          "url": "https://www.tinkercad.com/things/gdvfcozfX9L",
+          "downloaded": true
+        },
+        {
+          "name": "Smart Cutebot Pro Body",
+          "id": "1gK8hTZuZcG",
+          "url": "https://www.tinkercad.com/things/1gK8hTZuZcG",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Edison Robots",
+      "folder": "Edison Robots",
+      "tinkercad_collection_id": "bD32cII8auy",
+      "design_count": 3,
+      "designs": [
+        {
+          "name": "Edison Grill",
+          "id": "fJzM7VOrSgy",
+          "url": "https://www.tinkercad.com/things/fJzM7VOrSgy",
+          "downloaded": true
+        },
+        {
+          "name": "Edison Hooks",
+          "id": "60SQxOfzBlM",
+          "url": "https://www.tinkercad.com/things/60SQxOfzBlM",
+          "downloaded": true
+        },
+        {
+          "name": "Edison Pencil Holder",
+          "id": "0uFc2jZYXJd",
+          "url": "https://www.tinkercad.com/things/0uFc2jZYXJd",
+          "downloaded": true
+        }
+      ]
+    },
+    {
+      "name": "Misc",
+      "folder": "Misc",
+      "tinkercad_collection_id": "2xlAuEsSfh5",
+      "design_count": 25,
+      "designs": [
+        {
+          "name": "Spectacular Waasa-Sango",
+          "id": "iYQNietCRor",
+          "url": "https://www.tinkercad.com/things/iYQNietCRor",
+          "downloaded": false
+        },
+        {
+          "name": "Can Gripper",
+          "id": "dqJHClO7DxG",
+          "url": "https://www.tinkercad.com/things/dqJHClO7DxG",
+          "downloaded": false
+        },
+        {
+          "name": "Bin Trays Source",
+          "id": "jXHNUa4QPLB",
+          "url": "https://www.tinkercad.com/things/jXHNUa4QPLB",
+          "downloaded": false
+        },
+        {
+          "name": "Bin Rack",
+          "id": "ixpHYyrAKlo",
+          "url": "https://www.tinkercad.com/things/ixpHYyrAKlo",
+          "downloaded": false
+        },
+        {
+          "name": "Offsets",
+          "id": "8z0zkZQV1Pd",
+          "url": "https://www.tinkercad.com/things/8z0zkZQV1Pd",
+          "downloaded": false
+        },
+        {
+          "name": "Benchy",
+          "id": "auTF3mWVAj1",
+          "url": "https://www.tinkercad.com/things/auTF3mWVAj1",
+          "downloaded": false
+        },
+        {
+          "name": "Nolanaire",
+          "id": "38BN7UC25ci",
+          "url": "https://www.tinkercad.com/things/38BN7UC25ci",
+          "downloaded": false
+        },
+        {
+          "name": "Template",
+          "id": "fUR39GobAYf",
+          "url": "https://www.tinkercad.com/things/fUR39GobAYf",
+          "downloaded": false
+        },
+        {
+          "name": "Switch plate",
+          "id": "bmPXeWtlD1M",
+          "url": "https://www.tinkercad.com/things/bmPXeWtlD1M",
+          "downloaded": false
+        },
+        {
+          "name": "mill bit rack",
+          "id": "iuxAFGvGzat",
+          "url": "https://www.tinkercad.com/things/iuxAFGvGzat",
+          "downloaded": false
+        },
+        {
+          "name": "Microbit Rack",
+          "id": "30Z2imMGfjY",
+          "url": "https://www.tinkercad.com/things/30Z2imMGfjY",
+          "downloaded": false
+        },
+        {
+          "name": "Shiny Jaiks-Kup",
+          "id": "7TSz3dctFMi",
+          "url": "https://www.tinkercad.com/things/7TSz3dctFMi",
+          "downloaded": false
+        },
+        {
+          "name": "A1 Poop bucket",
+          "id": "5hZYFZxbWbE",
+          "url": "https://www.tinkercad.com/things/5hZYFZxbWbE",
+          "downloaded": false
+        },
+        {
+          "name": "Nolanet",
+          "id": "1okCinFfPp4",
+          "url": "https://www.tinkercad.com/things/1okCinFfPp4",
+          "downloaded": false
+        },
+        {
+          "name": "Bolt Knob",
+          "id": "gCT9Yis4muf",
+          "url": "https://www.tinkercad.com/things/gCT9Yis4muf",
+          "downloaded": false
+        },
+        {
+          "name": "League Logos",
+          "id": "btXPtgnsHCK",
+          "url": "https://www.tinkercad.com/things/btXPtgnsHCK",
+          "downloaded": false
+        },
+        {
+          "name": "Bin Trays",
+          "id": "3ijJFcUWuxl",
+          "url": "https://www.tinkercad.com/things/3ijJFcUWuxl",
+          "downloaded": false
+        },
+        {
+          "name": "Bin Trays Divided",
+          "id": "fTRyrKGsOID",
+          "url": "https://www.tinkercad.com/things/fTRyrKGsOID",
+          "downloaded": false
+        },
+        {
+          "name": "Button Caps",
+          "id": "igby3oBTyyx",
+          "url": "https://www.tinkercad.com/things/igby3oBTyyx",
+          "downloaded": false
+        },
+        {
+          "name": "Ring",
+          "id": "5UCVjXglQ07",
+          "url": "https://www.tinkercad.com/things/5UCVjXglQ07",
+          "downloaded": false
+        },
+        {
+          "name": "Dupont Rack 70 for Pencil Box",
+          "id": "6ZIoZSjfM1t",
+          "url": "https://www.tinkercad.com/things/6ZIoZSjfM1t",
+          "downloaded": false
+        },
+        {
+          "name": "Dupont Rack for Pencil Box",
+          "id": "9nMIFjuKSup",
+          "url": "https://www.tinkercad.com/things/9nMIFjuKSup",
+          "downloaded": false
+        },
+        {
+          "name": "T-Track Insert",
+          "id": "9QlfbqZ96ow",
+          "url": "https://www.tinkercad.com/things/9QlfbqZ96ow",
+          "downloaded": false
+        },
+        {
+          "name": "Workholder Light Bracket",
+          "id": "aQ9C6mHCc4C",
+          "url": "https://www.tinkercad.com/things/aQ9C6mHCc4C",
+          "downloaded": false
+        },
+        {
+          "name": "Bed Level Test",
+          "id": "gK0itEZf02r",
+          "url": "https://www.tinkercad.com/things/gK0itEZf02r",
+          "downloaded": false
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "collections": 11,
+    "designs": 111,
+    "downloaded": 86
+  }
+}

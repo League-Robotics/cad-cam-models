@@ -27,6 +27,7 @@
 #   view/bulb.html               the display lamp the bulb holder is built round (tools/viewer3d)
 #   view/frame_9g.html           the 9 g gripper frame and its back-edge holes on a 19 x 11 plate (tools/viewer3d)
 #   view/pi_camera_case.html     vented Pi 4 / 5 case, the camera inside with its lens through the lid, and a 1/4-20 insert on its back; the two lids (tools/viewer3d)
+#   view/pi_camera_mount.html    3 x 3 LEGO base with weld posts, a Camera Module 3 on it facing up (tools/viewer3d)
 # Usage: bash tools/make_views.sh [view ...]   (default: all; add --open to open them)
 #
 # How it works: each assembly .scad has a `show` parameter ("all" or one
@@ -41,7 +42,7 @@ command -v openscad > /dev/null || S="/Applications/OpenSCAD.app/Contents/MacOS/
 one() { $S -o "$T/$1.stl" "${@:2}" 2>&1 | grep -iE '^error|warning:' || true; }
 open_=0; views=()
 for a in "$@"; do [ "$a" = --open ] && open_=1 || views+=("$a"); done
-[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder cutecageone batterybase cutebotstand frame9g picamera)
+[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder cutecageone batterybase cutebotstand frame9g picamera picameramount)
 
 for v in "${views[@]}"; do case $v in
 nezha)
@@ -212,6 +213,12 @@ picamera)
   sed "s|@STL@|$T/pc|" tools/viewer3d/pi_camera_case.json > "$T/pc/config.json"
   uv run -q --with numpy python tools/viewer3d/pack.py "$T/pc/config.json" view/pi_camera_case.html
   [ $open_ = 1 ] && open -a "Google Chrome" view/pi_camera_case.html ;;
+picameramount)
+  mkdir -p "$T/pcm"
+  for c in mount board lens socket ribbon melted; do $S -o "$T/pcm/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/pi_camera_mount.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/pcm|" tools/viewer3d/pi_camera_mount.json > "$T/pcm/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/pcm/config.json" view/pi_camera_mount.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/pi_camera_mount.html ;;
 huskylens)
   mkdir -p "$T/hl"
   for c in case board parts screws; do $S -o "$T/hl/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/huskylens_case.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
