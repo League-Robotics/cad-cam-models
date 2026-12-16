@@ -35,7 +35,7 @@ CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacO
 PROJECTS = REPO.parent.parent / 'robot-projects'
 REPOS = {'gears': REPO, 'carvera': PROJECTS / 'carvera', 'ender': PROJECTS / 'ender',
          'usb-power-switch': PROJECTS / 'usb-power-switch', 'watch-display': PROJECTS / 'watch-display',
-         'camera-badge': PROJECTS / 'camera-badge'}
+         'camera-badge': PROJECTS / 'esp32-s3-cam-ov' / 'case'}
 LICENSE = """{title}, from https://3d.busboom.org
 
 To the extent possible under law, Eric Busboom has waived all copyright and

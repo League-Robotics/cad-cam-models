@@ -44,6 +44,10 @@ vertical holes in those three columns (`back_edge_z` in `lib/servo_frame.scad`).
 `bash gripper/make.sh [frames arms mounts posts jaws]` exports them all into
 `stl/` (also run by `tools/make_parts.sh gripper`).
 
+`uv run gripper/plate.py` lays out the Cutebot Pro set (frame, tab, post, both gear
+arms, paddle (`cube`) and can jaws) in `stl/plates/`: `cutebot_set` on one bed, or
+`cutebot_set_body` and `cutebot_set_arms` for two printers.
+
 ## The Nezha frame
 
 `nezha.scad` is the Nezha frame (the user's Part Designer frame,

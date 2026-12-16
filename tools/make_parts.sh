@@ -9,6 +9,8 @@
 #                            bed), side_j, side_iic, end_bar (print two), each on its outer face;
 #                            11 2L pins to put it together
 #   grippers/hwline_case     the LEGO tray for the HiWonder 8-channel line follower (2026-12-08): one print, underside down
+#   grippers/technic_plate   a flat Technic plate, one unit thick, 19 x 3 (2026-12-13): one print, flat
+#   grippers/pi_camera_case  (printed and assembled 2026-12-13): the Pi case with a camera lid and a 1/4-20 mount, one STL per print
 #   grippers/huskylens_case  the LEGO tray for the HuskyLens (2026-11-14): one print, back face down
 #   grippers/pi_frame        the open frame round a Raspberry Pi (2026-11-03): plate (all five pieces on
 #                            one bed), base (with the weld posts), window (print two), top_bar (print
@@ -20,7 +22,7 @@ S="openscad --backend=manifold"
 command -v openscad > /dev/null || S="/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD --backend=manifold"
 out() { mkdir -p "grippers/$1"; echo "grippers/$1/$2.stl"; $S -o "grippers/$1/$2.stl" "${@:3}" 2>&1 | grep -iE '^error|warning:' || true; }
 
-sets=${*:-"gripper tilt_table brick_frame pi_frame huskylens_case hwline_case"}
+sets=${*:-"gripper tilt_table brick_frame pi_frame huskylens_case hwline_case technic_plate pi_camera_case"}
 for s in $sets; do case $s in
 gripper)
   bash gripper/make.sh ;;
@@ -33,6 +35,10 @@ brick_frame)
   for p in side_j side_iic end_bar; do out brick_frame $p -D "part=\"print_$p\"" -D '$fn=64' scad/brick_frame.scad; done ;;
 hwline_case)
   out hwline_case hwline_case -D 'part="print"' -D '$fn=64' scad/hwline_case.scad ;;
+technic_plate)
+  out technic_plate technic_plate_19x3 -D 'part="print"' scad/technic_plate.scad ;;
+pi_camera_case)
+  for p in case lid_large lid_small mount keys; do out pi_camera_case $p -D "part=\"$p\"" scad/pi_camera_case.scad; done ;;
 huskylens_case)
   out huskylens_case huskylens_case -D 'part="print"' -D '$fn=64' scad/huskylens_case.scad ;;
 pi_frame)

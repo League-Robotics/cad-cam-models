@@ -25,6 +25,8 @@
 #   view/battery_base.html       the one-unit base under the USB battery (tools/viewer3d)
 #   view/cutebot_pro_stand.html  bench stand under the Cutebot Pro, wheels off the table (tools/viewer3d)
 #   view/bulb.html               the display lamp the bulb holder is built round (tools/viewer3d)
+#   view/frame_9g.html           the 9 g gripper frame and its back-edge holes on a 19 x 11 plate (tools/viewer3d)
+#   view/pi_camera_case.html     vented Pi 4 / 5 case, the camera inside with its lens through the lid, and a 1/4-20 insert on its back; the two lids (tools/viewer3d)
 # Usage: bash tools/make_views.sh [view ...]   (default: all; add --open to open them)
 #
 # How it works: each assembly .scad has a `show` parameter ("all" or one
@@ -39,7 +41,7 @@ command -v openscad > /dev/null || S="/Applications/OpenSCAD.app/Contents/MacOS/
 one() { $S -o "$T/$1.stl" "${@:2}" 2>&1 | grep -iE '^error|warning:' || true; }
 open_=0; views=()
 for a in "$@"; do [ "$a" = --open ] && open_=1 || views+=("$a"); done
-[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder cutecageone batterybase cutebotstand)
+[ ${#views[@]} -eq 0 ] && views=(nezha plates robot_level robot_low robot_front cutebot tiltpan brickframe tilttable batteryframe piframe plugtail lbracket cutebotcage ttcase huskylens hwline bulb bulbholder cutecageone batterybase cutebotstand frame9g picamera)
 
 for v in "${views[@]}"; do case $v in
 nezha)
@@ -197,6 +199,19 @@ cutebotstand)
   sed "s|@STL@|$T/cps|" tools/viewer3d/cutebot_pro_stand.json > "$T/cps/config.json"
   uv run -q --with numpy python tools/viewer3d/pack.py "$T/cps/config.json" view/cutebot_pro_stand.html
   [ $open_ = 1 ] && open -a "Google Chrome" view/cutebot_pro_stand.html ;;
+frame9g)
+  mkdir -p "$T/f9"
+  for c in frame plate pins new_holes; do $S -o "$T/f9/$c.stl" -D "show=\"$c\"" gripper/frame_mount.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/f9|" tools/viewer3d/frame_9g.json > "$T/f9/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/f9/config.json" view/frame_9g.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/frame_9g.html ;;
+picamera)
+  mkdir -p "$T/pc"
+  for c in case lid_large lid_small mount keys insert_14 inserts_m3 screws_lid pi_board pi_parts heat_sink camera_large lens_large camera_small ribbon_large ribbon_small; do
+    $S -o "$T/pc/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/pi_camera_case.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait
+  sed "s|@STL@|$T/pc|" tools/viewer3d/pi_camera_case.json > "$T/pc/config.json"
+  uv run -q --with numpy python tools/viewer3d/pack.py "$T/pc/config.json" view/pi_camera_case.html
+  [ $open_ = 1 ] && open -a "Google Chrome" view/pi_camera_case.html ;;
 huskylens)
   mkdir -p "$T/hl"
   for c in case board parts screws; do $S -o "$T/hl/$c.stl" -D 'part="assembly"' -D "show=\"$c\"" scad/huskylens_case.scad 2>&1 | grep -iE '^error|warning:' || true & done; wait

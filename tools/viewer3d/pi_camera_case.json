@@ -1,0 +1,251 @@
+{
+ "title": "Pi camera case (v6)",
+ "sub": "A thin Raspberry Pi case, vented at the sides, with the camera inside and its lens through the lid, and a 1/4-20 insert on its back. The Pi's underside is to the back wall, its heat sink toward the camera. Pi and camera sit on plastic rivets, shown before melting. Turn one camera group off and the other on to swap lids.",
+ "stl_dir": "@STL@",
+ "size_of": [
+  "case",
+  "lid_large",
+  "mount"
+ ],
+ "size_note": "case, lid and mount, without the camera",
+ "axes": [
+  [
+   "x",
+   "along the Pi; 0 the board's SD card end, 85 its USB end"
+  ],
+  [
+   "y",
+   "across; 0 the power / HDMI edge, 56 the GPIO edge"
+  ],
+  [
+   "z",
+   "back to front; 0 the case's back face, the camera looks toward +z"
+  ]
+ ],
+ "ends": [
+  "SD end",
+  "USB end"
+ ],
+ "groups": [
+  {
+   "name": "Prints",
+   "items": [
+    {
+     "id": "case",
+     "label": "Case",
+     "note": "Open-topped tray with the Pi's four rivets; prints back wall down",
+     "move": 0,
+     "meshes": [
+      [
+       "case",
+       "#4a7fb5"
+      ]
+     ]
+    },
+    {
+     "id": "mount",
+     "label": "1/4-20 mount",
+     "note": "34 × 30 × 12, glued to the back",
+     "move": -1,
+     "meshes": [
+      [
+       "mount",
+       "#c8553d"
+      ]
+     ]
+    },
+    {
+     "id": "keys",
+     "label": "Alignment keys",
+     "note": "Two lozenges, 10 × 4 × 5.8: 3 in the mount, the rest in the case's slots",
+     "move": 0,
+     "meshes": [
+      [
+       "keys",
+       "#57a773"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Large camera (IMX296, 38 × 38)",
+   "items": [
+    {
+     "id": "lid_large",
+     "label": "Large lid",
+     "note": "Hole Ø15 round the lens holder; four rivets, 34 mm apart, pins Ø1.85",
+     "move": 1,
+     "meshes": [
+      [
+       "lid_large",
+       "#e8c547"
+      ]
+     ]
+    },
+    {
+     "id": "camera_large",
+     "label": "Camera and lens holder",
+     "note": "Holder as Eric measured it: square to 4.9, Ø14.03 to 8.9 above the board",
+     "move": 1,
+     "meshes": [
+      [
+       "camera_large",
+       "#27456e"
+      ]
+     ]
+    },
+    {
+     "id": "lens_large",
+     "label": "M12 lens",
+     "note": "A stand-in; screws in from outside",
+     "move": 1,
+     "meshes": [
+      [
+       "lens_large",
+       "#59636e"
+      ]
+     ]
+    },
+    {
+     "id": "ribbon_large",
+     "label": "Ribbon",
+     "note": "Shown without its slack",
+     "move": 1,
+     "meshes": [
+      [
+       "ribbon_large",
+       "#e9e6dc"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Small camera (25 × 24)",
+   "items": [
+    {
+     "id": "lid_small",
+     "label": "Small lid",
+     "note": "12 mm square opening; four rivets, 21 × 12.5",
+     "move": 1,
+     "meshes": [
+      [
+       "lid_small",
+       "#e88b47"
+      ]
+     ],
+     "mode": "off"
+    },
+    {
+     "id": "camera_small",
+     "label": "Camera",
+     "note": "Raspberry Pi Camera Module 3's drawing",
+     "move": 1,
+     "meshes": [
+      [
+       "camera_small",
+       "#27456e"
+      ]
+     ],
+     "mode": "off"
+    },
+    {
+     "id": "ribbon_small",
+     "label": "Ribbon",
+     "note": "Shown without its slack",
+     "move": 1,
+     "meshes": [
+      [
+       "ribbon_small",
+       "#e9e6dc"
+      ]
+     ],
+     "mode": "off"
+    }
+   ]
+  },
+  {
+   "name": "Raspberry Pi",
+   "items": [
+    {
+     "id": "pi_board",
+     "label": "Pi 4 board",
+     "note": "85 × 56",
+     "move": 0,
+     "meshes": [
+      [
+       "pi_board",
+       "#1f7a3a"
+      ]
+     ]
+    },
+    {
+     "id": "pi_parts",
+     "label": "Connectors",
+     "note": "From the Pi 4 drawing; a Pi 5 fits too",
+     "move": 0,
+     "meshes": [
+      [
+       "pi_parts",
+       "#b8bcc2"
+      ]
+     ]
+    },
+    {
+     "id": "heat_sink",
+     "label": "Heat sink",
+     "note": "8 tall",
+     "move": 0,
+     "meshes": [
+      [
+       "heat_sink",
+       "#333a40"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hardware",
+   "items": [
+    {
+     "id": "insert_14",
+     "label": "1/4-20 insert",
+     "note": "Ø7.4 hole, 9 long",
+     "move": -1,
+     "meshes": [
+      [
+       "insert_14",
+       "#c9a24b"
+      ]
+     ]
+    },
+    {
+     "id": "inserts_m3",
+     "label": "M3 inserts",
+     "note": "Four, Ø4.4 holes",
+     "move": 0,
+     "meshes": [
+      [
+       "inserts_m3",
+       "#c9a24b"
+      ]
+     ]
+    },
+    {
+     "id": "screws_lid",
+     "label": "M3 screws",
+     "note": "4 × M3 × 8 through the lid",
+     "move": 1,
+     "meshes": [
+      [
+       "screws_lid",
+       "#6f767d"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "9 g gripper frame, back-edge holes",
+  "sub": "The frame on today's plate (gripper/stl/frames/9g_frame.stl), standing as it does on the robot: servo wall up, floor down. The floor's back edge alternates horizontal and vertical holes so it can pin onto the front edge of a 19 × 11 plate. Switch on the plate and pins to see the joint.",
+  "stl_dir": "@STL@",
+  "size_of": ["frame"],
+  "size_note": "frame outside (across × front to back × tall)",
+  "axes": [["x", "across; 0 is the jaws' and the plate's centre line"], ["y", "forward from the plate's front edge to the jaws; the mounting edge faces you"], ["z", "up"]],
+  "ends": ["Left", "Right"],
+  "groups": [
+    {"name": "Print", "items": [
+      {"id": "frame", "label": "9 g frame", "note": "Back edge of the floor: horizontal holes at x = -16, 0, +16; vertical holes at -24, -8, +8", "meshes": [["frame", "#e8c547"]]}
+    ]},
+    {"name": "Not printed", "items": [
+      {"id": "new", "label": "Marks on the horizontal holes", "note": "Red rings round the three holes added 2026-12-11", "meshes": [["new_holes", "#d62828"]]},
+      {"id": "pins", "label": "2L pins", "mode": "off", "note": "Three, from the frame into the plate's edge holes", "meshes": [["pins", "#333333"]]},
+      {"id": "plate", "label": "19 × 11 plate (front 5 rows)", "mode": "off", "note": "Flush beside the floor", "meshes": [["plate", "#6f9be0"]]}
+    ]}
+  ]
+}
