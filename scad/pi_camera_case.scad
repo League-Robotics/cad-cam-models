@@ -78,6 +78,9 @@ support_d = 6;              // the Pi's supports
 big_post_d = 5;
 small_pin_d = 1.9;          // pin for the small camera's 2.2 holes
 small_post_d = 4.5;
+pilot_d = 0.8;              // blind hole up the middle of a support wider than pilot_over: the slicer walls it,
+pilot_over = 5;             // and the support prints solid, not 15 % infill (sliced 2026-12-18: 6 across is
+                            // about half hollow without it; 5 and under print solid as they are)
 big_post_h = holder_sq_h + 0.5; // lid to camera board: the holder's square part stops 0.5 under the lid
 small_post_h = 2.5;         // the small camera's body comes up into the lid's opening
 big_lens_d = 15;            // round the holder's round part, 0.5 a side
@@ -129,8 +132,11 @@ assert(z_rim - z_usb >= 2, "the USB sockets touch the lid");
 
 // a melt rivet: the support from z = 0 up, then the pin
 module rivet(d, h, pin_d) {
-    translate([0, 0, -1]) cylinder(d = d, h = h + 1);
-    cylinder(d = pin_d, h = h + rivet_h - 0.4);
+    difference() {
+        translate([0, 0, -1]) cylinder(d = d, h = h + 1);
+        if (d > pilot_over) cylinder(d = pilot_d, h = h + eps);   // from the support's foot to the pin's; the pin stays solid
+    }
+    translate([0, 0, h - eps]) cylinder(d = pin_d, h = rivet_h - 0.4 + eps);
     translate([0, 0, h + rivet_h - 0.4 - eps]) cylinder(d1 = pin_d, d2 = pin_d - 0.8, h = 0.4 + eps);
 }
 

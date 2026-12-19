@@ -65,6 +65,8 @@ post_r = 3;                                // support, 6 across
 post_h = 6;
 pin_r = 1.2;                               // weld pin, 2.4 across
 pin_h = 3;                                 // through the 1.4 - 1.6 board, the rest melted down
+pilot_d = 0.8;                             // blind hole up the middle of each post: the slicer walls it and the post
+                                           // prints solid, not 15 % infill (sliced 2026-12-18: half hollow without it)
 hole_cx = -10;                             // the holes' centre: the board centred along x
 post_xy = [for (sx = [-1, 1], sy = [-1, 1]) [hole_cx + sx * post_dx / 2, sy * post_dy / 2]];
 deck_top = unit - pd_edge;                 // 7.8
@@ -112,8 +114,11 @@ module end_bar_holes(sx, zc, bed_z, deck = false) {
 }
 
 module weld_post(p) translate([p[0], p[1], deck_top - 0.01]) {
-    cylinder(r = post_r, h = post_h + 0.01);
-    cylinder(r = pin_r, h = post_h + pin_h);
+    difference() {
+        cylinder(r = post_r, h = post_h + 0.01);
+        translate([0, 0, 0.01]) cylinder(d = pilot_d, h = post_h + 0.01);   // to the pin's foot; the pin stays solid
+    }
+    translate([0, 0, post_h]) cylinder(r = pin_r, h = pin_h);
 }
 
 module base() {

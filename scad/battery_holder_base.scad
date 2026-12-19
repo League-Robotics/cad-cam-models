@@ -55,6 +55,8 @@ t = pd_cell;                    // 7.6: one unit
 cols = 10; rows = 11;
 post_d = 6;                     // all eight
 pin_d = 3;                      // in the 3.28 hole
+pilot_d = 0.8;                  // blind hole up the middle of each post: the slicer walls it and the post prints
+                                // solid, not 15 % infill (sliced 2026-12-18: a 6 post is about half hollow without it)
 pin_over = 1.5;                 // pin above the holder's floor, to melt: a little more than fills the recess
 rib = [1.4, 44, 3];             // on the webs between the hole columns; 1 short of the holder
 rib_x = [-24, -16, 0, 8, 16, 24, 32];
@@ -121,9 +123,12 @@ module base(melted = false) {
         }
         for (i = [0 : 3], s = [-1, 1]) translate([hx[i], s * hole_dy / 2, top - eps])
             {
-            cylinder(d = post_d, h = tab_h + eps);
+            difference() {
+                cylinder(d = post_d, h = tab_h + eps);
+                translate([0, 0, eps]) cylinder(d = pilot_d, h = tab_h + eps);   // to the pin's foot; the pin stays solid
+            }
             h = tab_h + floor_t + (melted ? -recess[1] : pin_over);
-            cylinder(d = pin_d, h = h - 0.4);
+            translate([0, 0, tab_h]) cylinder(d = pin_d, h = h - tab_h - 0.4);
             translate([0, 0, h - 0.4 - eps]) cylinder(d1 = pin_d, d2 = melted ? pin_d : pin_d - 0.8, h = 0.4 + eps);
         }
         for (x = rib_x) translate([x, 0, top - eps]) linear_extrude(rib[2] + eps)
